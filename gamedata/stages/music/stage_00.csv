@@ -1,0 +1,5 @@
+key,value
+volume_db,-8.0
+boss_volume_db,-8.0
+fade_out_time,1.5
+fade_in_time,0.8

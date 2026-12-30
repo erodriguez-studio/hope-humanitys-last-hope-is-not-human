@@ -1,0 +1,4 @@
+id,from_x,edge_z,file
+city,-100,0,a_b_city.png
+street,188.7,-1.5,d_street.png
+city_return,338,-1.5,a_b_city.png

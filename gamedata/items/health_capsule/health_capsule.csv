@@ -1,0 +1,5 @@
+id,heal_percent,height,color,tier,metal_shade,ring_color
+capsule_25,25,0.3,#6dff8a,1,0.45,#8b9099
+capsule_50,50,0.4,#75e6ff,2,0.45,#8b9099
+capsule_75,75,0.55,#b58cff,3,0.45,#8b9099
+capsule_100,100,0.7,#ffd45c,4,0.32,#8b9099

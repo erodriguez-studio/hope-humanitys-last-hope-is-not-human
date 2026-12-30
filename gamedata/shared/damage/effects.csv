@@ -1,0 +1,12 @@
+key,value
+smoke_lifetime,0.95
+smoke_opacity,0.45
+smoke_speed,0.4
+smoke_lift,0.2
+smoke_drift,0
+smoke_spread,10
+smoke_samples,2
+arc_color,66cfff
+arc_opacity,0.72
+arc_width,0.014
+arc_duration,0.09

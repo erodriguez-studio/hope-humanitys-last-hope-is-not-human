@@ -1,0 +1,4 @@
+id,size,duration,sparks,spark_speed,chips,smoke,light_energy,light_range
+normal,1.25,0.36,16,6.0,5,3,1.8,2.8
+partial,1.85,0.44,26,7.5,8,4,2.6,3.6
+full,2.6,0.56,40,9.0,12,6,3.4,4.8

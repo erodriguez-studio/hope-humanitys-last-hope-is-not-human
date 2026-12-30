@@ -1,0 +1,10 @@
+key,value
+move_speed,10.0
+fast_scale,3.0
+zoom_speed,14.0
+min_distance,3.0
+max_distance,60.0
+first_person_fov,70.0
+look_speed,2.2
+mouse_sensitivity,0.003
+eye_height,1.5

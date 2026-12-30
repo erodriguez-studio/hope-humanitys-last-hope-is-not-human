@@ -1,0 +1,11 @@
+key,value
+outline_width,0.014
+grime,0.2
+streaks,0.3
+haze_color,22285a
+haze,0.4
+lamp_energy,5.5
+lamp_range,6.5
+beam_strength,0.09
+shadow_strength,0.65
+pool_strength,0.15

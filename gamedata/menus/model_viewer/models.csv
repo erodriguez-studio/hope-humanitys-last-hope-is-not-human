@@ -1,0 +1,11 @@
+id,name,role,category
+hope,H.O.P.E,Character,Player
+worker,WORKER,Melee android,Enemies
+watcher,WATCHER,Flying shooter,Enemies
+turret,TURRET,Stationary shooter,Enemies
+landcrusher,LANDCRUSHER,Boss,Enemies
+capsule_25,MICRO CAPSULE,Heals 25%,Items
+capsule_50,CELL CAPSULE,Heals 50%,Items
+capsule_75,CORE CAPSULE,Heals 75%,Items
+capsule_100,REACTOR CAPSULE,Heals 100%,Items
+extra_life,EXTRA LIFE,One more life,Items

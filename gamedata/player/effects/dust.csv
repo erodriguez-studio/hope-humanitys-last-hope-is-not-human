@@ -1,0 +1,9 @@
+key,value
+step_amount,6.0
+step_lifetime,0.4
+step_size,0.22
+dash_amount,14.0
+dash_lifetime,0.5
+dash_size,0.38
+opacity,0.45
+grit_amount,3.0

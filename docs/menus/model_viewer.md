@@ -1,0 +1,5 @@
+# Model viewer
+
+Title screen → Models. One model is shown at a time, H.O.P.E on entry, with its animations along the bottom. The `<` and `>` buttons step through the built models; Change model opens the roster, grouped into Player, Enemies and [Items](../items/items.md), with a scroll. Drag to rotate and use the wheel to zoom. Esc closes the roster, or goes back to the title.
+
+The roster is in `gamedata/menus/model_viewer/models.csv`; its `category` column sets the groups of the roster screen (`scenes/menus/model_viewer/roster/`). A model is available once it has animations in `scenes/menus/model_viewer/model_viewer.gd`: H.O.P.E and the [enemies](../enemies/enemies.md) Worker, Watcher and Turret, and the items, which have Float and Collect. [LANDCRUSHER](../enemies/landcrusher.md) has Idle, Hook, Charge and Death. H.O.P.E's Charged shot shows the orb filling and a light sweep along the cannon arm at the same charge thresholds as in the stage. The preview omits projectiles and the ready tone.

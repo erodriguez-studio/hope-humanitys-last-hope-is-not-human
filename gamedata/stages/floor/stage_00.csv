@@ -1,0 +1,7 @@
+id,from_x,kind,surface,face,accent,depth
+warehouse,-100,yard,4a4c5a,2b2c38,c98f14,12
+street,-100,street,2c2f40,3b2f33,6d6f80,12
+metro,126,metro,565d72,2c3246,d9a514,0
+street_2,189,street,2c2f40,3b2f33,6d6f80,12
+sewers,309,sewers,37486a,212f50,3d6c9a,0
+station,338,station,4b5570,262d45,7fe0b0,12

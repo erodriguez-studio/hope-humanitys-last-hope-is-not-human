@@ -1,0 +1,3 @@
+id,health,amount,size,color,arcs,arc_interval
+heavy,0.5,0,0.38,#77737ce0,1,1.1
+critical,0.25,36,0.48,#4a464ef0,3,0.45

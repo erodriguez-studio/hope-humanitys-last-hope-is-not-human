@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cq4wg768ci3iy"
+
+[deps]
+
+files=["res://gamedata/stages/ceiling/stage_00.from.translation", "res://gamedata/stages/ceiling/stage_00.kind.translation", "res://gamedata/stages/ceiling/stage_00.surface.translation", "res://gamedata/stages/ceiling/stage_00.face.translation", "res://gamedata/stages/ceiling/stage_00.accent.translation"]
+
+source_file="res://gamedata/stages/ceiling/stage_00.csv"
+dest_files=["res://gamedata/stages/ceiling/stage_00.from.translation", "res://gamedata/stages/ceiling/stage_00.kind.translation", "res://gamedata/stages/ceiling/stage_00.surface.translation", "res://gamedata/stages/ceiling/stage_00.face.translation", "res://gamedata/stages/ceiling/stage_00.accent.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

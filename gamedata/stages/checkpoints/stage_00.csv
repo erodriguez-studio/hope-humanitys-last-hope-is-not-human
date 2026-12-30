@@ -1,0 +1,10 @@
+id,zone,name,x,y
+warehouse,A · Warehouse,Warehouse 07,0,0.1
+street_start,B · Street,Main street,43,0.1
+street_end,B · Street,Broken road,83,0.1
+metro,C · Metro,Station platform,130,-7.9
+second_street,D · Second street,Second street,190,0.1
+highrises,D · Second street,Collapsed district,235,0.1
+expressway,D · Second street,Expressway,264,0.1
+sewers,E · Sewers,Pumping hall,310,-5.9
+station,F · City,Comms station,340,0.1

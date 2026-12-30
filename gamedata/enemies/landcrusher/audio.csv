@@ -1,0 +1,10 @@
+id,volume_db
+step,-13.0
+claw_windup,-10.0
+claw_shoot,-9.0
+claw_grab,-7.0
+charge_windup,-10.0
+charge_loop,-12.0
+impact,-8.0
+jump,-10.0
+land,-8.0

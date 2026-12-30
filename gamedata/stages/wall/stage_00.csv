@@ -1,0 +1,5 @@
+id,kind,from_x,to_x,floor_y,tile,base,accent,top,rail_from
+metro_shaft,metro,124,132,-8,3a4668,222a42,d9a514,0,126.2
+metro,metro,132,188.7,-8,3a4668,222a42,d9a514,-1000,-1000
+sewers_shaft,sewers,300,312,-6,2f4066,1c2745,3d6c9a,0,-1000
+sewers,sewers,312,338.3,-6,2f4066,1c2745,3d6c9a,-1000,-1000

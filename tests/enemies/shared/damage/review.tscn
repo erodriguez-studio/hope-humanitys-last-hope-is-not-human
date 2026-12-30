@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/enemies/shared/damage/review.gd" id="1"]
+
+[node name="DamageReview" type="Node"]
+script = ExtResource("1")

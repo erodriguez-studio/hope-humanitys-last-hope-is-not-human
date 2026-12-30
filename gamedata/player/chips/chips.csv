@@ -1,0 +1,9 @@
+id,name,description,icon_path,color
+damage,Damage,"Stronger arm cannon at all three charge levels.",res://src/player/chips/icons/module_a.png,#ff5a4f
+defense,Defense,"Less damage taken from enemies.",res://src/player/chips/icons/module_b.png,#4f8dff
+recharge,Recharge,"Shorter time to reach partial and full charge.",res://src/player/chips/icons/module_c.png,#ffd447
+life,Life,"Carry up to 5 lives instead of 3.",res://src/player/chips/icons/module_d.png,#5fdc7a
+stability,Stability,"80% less knockback when hit.",res://src/player/chips/icons/module_e.png,#ff9a3c
+protection,Protection,"Longer invulnerability after a hit.",res://src/player/chips/icons/module_f.png,#a678ff
+velocity,Velocity,"Shots fly 25% faster.",res://src/player/chips/icons/module_g.png,#4fe3ff
+penetration,Penetration,"Full charge shots go through two enemies and hit a third.",res://src/player/chips/icons/module_h.png,#ff5fc0

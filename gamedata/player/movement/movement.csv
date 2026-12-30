@@ -1,0 +1,2 @@
+id,run_speed,jump_height,time_to_apex,fall_gravity_scale,max_fall_speed,dash_speed,dash_duration,wall_slide_speed,wall_jump_push,wall_jump_lock,coyote_time,jump_buffer
+hope,6.0,2.6,0.36,1.4,16.0,13.0,0.32,3.0,8.0,0.14,0.08,0.1

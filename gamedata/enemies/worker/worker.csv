@@ -1,0 +1,13 @@
+key,value
+health,6.0
+contact_damage,1.0
+detection_range,9.0
+hurt_time,0.25
+death_time,0.45
+smoke_time,2.0
+move_speed,2.4
+attack_range,1.2
+attack_damage,2.0
+attack_windup,0.45
+attack_recover,0.4
+attack_cooldown,1.2
