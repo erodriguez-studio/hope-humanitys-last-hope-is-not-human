@@ -1,6 +1,6 @@
 class_name ArenaHall
 ## The room the boss is fought in at the end of stages 01 to 11: the gate set in its bulkhead, a back
-## wall whose openings show the outside, the roof, and the far wall with its sealed door. No collision
+## wall whose openings show the outside, the roof, and the far wall, with its sealed door if it has one. No collision
 ## of its own, and nothing stands in front of the play plane.
 
 const ArenaPanorama := preload("view/arena_panorama.gd")
@@ -23,7 +23,7 @@ const LINTEL := 5.2
 
 
 ## The gate stands at `door` (X and the floor under it) and the room runs `width` to its right. Returns the door
-## of the far wall.
+## of the far wall, null if it is solid.
 static func build(parent: Node3D, definition: ArenaDefinition, zone: DressingZone, door: Vector2, width: float) -> ArenaDoor:
 	var root := Node3D.new()
 	root.name = "ArenaHall"
@@ -41,7 +41,7 @@ static func build(parent: Node3D, definition: ArenaDefinition, zone: DressingZon
 	_facade(root, kit, skin, zone, door, height)
 	_back_wall(root, kit, skin, definition, door, width, random)
 	_bulkhead(kit, zone, height)
-	var sealed := _far_wall(kit, zone, width, height)
+	var sealed := _far_wall(kit, zone, width, height, definition.far_wall == "door")
 	Ceiling.slab(root, door.x + 0.55, door.x + width + 3.0, top, OVER, zone.base.darkened(0.15), zone.light)
 	for index in LAMPS.size():
 		var x := 0.5 + (width - 1.0) * LAMPS[index]
@@ -76,8 +76,11 @@ static func _back_wall(root: Node3D, kit: DressKit, skin: ShaderMaterial, defini
 		return
 	plate.call(Vector2(0, -DEPTH), Vector2(width, SILL))
 	plate.call(Vector2(0, head), Vector2(width, height + OVER))
+	var open := range(BAYS)
+	if definition.view == "flanks":
+		open = [0, BAYS - 1]
 	var edge := 0.0
-	for bay in BAYS:
+	for bay: int in open:
 		var left := 0.5 + bay * step + 0.55
 		var right := 0.5 + (bay + 1) * step - 0.55
 		plate.call(Vector2(edge, SILL), Vector2(left, head))
@@ -90,14 +93,16 @@ static func _back_wall(root: Node3D, kit: DressKit, skin: ShaderMaterial, defini
 		_under_sill(kit, zone, hole.get_center().x, bay, random)
 	plate.call(Vector2(edge, SILL), Vector2(width, head))
 	for bay in BAYS + 1:
-		_pillar(kit, zone, 0.5 + bay * step, height)
+		# None in the middle of a solid stretch.
+		if bay in open or bay - 1 in open:
+			_pillar(kit, zone, 0.5 + bay * step, height)
 	# The beam over the openings, riveted, with a run of light under it.
 	kit.box(zone.trim.darkened(0.15), Vector3(width, 0.34, 0.2), Vector3(width / 2.0, head + 0.2, -4.42))
 	var x := 0.35
 	while x < width:
 		kit.disc(zone.trim.lightened(0.35), 0.04, Vector3(x, head + 0.2, -4.3), 0.03)
 		x += 0.6
-	for bay in BAYS:
+	for bay: int in open:
 		var mid := 0.5 + (bay + 0.5) * step
 		kit.glow(zone.accent, Vector3(step - 1.7, 0.05, 0.02), Vector3(mid, head + 0.02, -4.33), 1.1)
 
@@ -252,17 +257,17 @@ static func _facade(root: Node3D, kit: DressKit, skin: ShaderMaterial, zone: Dre
 		kit.glow(zone.accent if led == 0 else zone.light, Vector3(0.09, 0.06, 0.012), Vector3(mid + 1.04 + led * 0.16, 1.68, -4.31), 1.2)
 
 
-## The wall that ends the room, seen aslant, with its door still sealed.
-static func _far_wall(kit: DressKit, zone: DressingZone, width: float, height: float) -> ArenaDoor:
+## The wall that ends the room, seen aslant, with its door still sealed if it is to have one.
+static func _far_wall(kit: DressKit, zone: DressingZone, width: float, height: float, with_door: bool) -> ArenaDoor:
 	var tall := height + OVER
 	var deep := FRONT - WALL_Z
 	var middle := (FRONT + WALL_Z) / 2.0
 	var steel := zone.trim
 	var stone := zone.base.darkened(0.2)
 	# Solid but for the passage of the door.
-	var above := tall - ArenaDoor.TALL
+	var above := tall - (ArenaDoor.TALL if with_door else 0.0)
 	kit.box(stone, Vector3(3.0, above, deep), Vector3(width + 1.5, tall - above / 2.0, middle))
-	for side: Vector2 in [Vector2(WALL_Z, ArenaDoor.Z - ArenaDoor.WIDE / 2.0), Vector2(ArenaDoor.Z + ArenaDoor.WIDE / 2.0, FRONT)]:
+	for side: Vector2 in [Vector2(WALL_Z, ArenaDoor.Z - ArenaDoor.WIDE / 2.0), Vector2(ArenaDoor.Z + ArenaDoor.WIDE / 2.0, FRONT)] if with_door else []:
 		kit.box(stone, Vector3(3.0, ArenaDoor.TALL, side.y - side.x), Vector3(width + 1.5, ArenaDoor.TALL / 2.0, (side.x + side.y) / 2.0))
 	# Everything on its face stands out toward the gate.
 	var face := width - 0.03
@@ -270,7 +275,28 @@ static func _far_wall(kit: DressKit, zone: DressingZone, width: float, height: f
 		kit.box(steel.darkened(0.15), Vector3(0.1, height, 0.2), Vector3(face, height / 2.0, z))
 	for y: float in [3.85, height - 0.12]:
 		kit.box(steel, Vector3(0.14, 0.2, deep), Vector3(face, y, middle))
+	if not with_door:
+		_far_plates(kit, zone, face, height)
+		return null
 	var door := ArenaDoor.new(zone)
 	door.position = Vector3(width, 0, 0)
 	kit.root.add_child(door)
 	return door
+
+
+## What a solid far wall has where the door would be: bolted plates, a run of pipe and a band of stripes.
+static func _far_plates(kit: DressKit, zone: DressingZone, face: float, height: float) -> void:
+	var steel := zone.trim
+	for column in 2:
+		for row in 3:
+			var at := Vector3(face, 0.72 + row * 1.16, -1.78 + column * 1.98)
+			kit.box(steel.darkened(0.06 + 0.08 * ((row + column) % 2)), Vector3(0.1, 1.1, 1.9), at)
+			for y: float in [-0.44, 0.44]:
+				for z: float in [-0.82, 0.82]:
+					kit.fine.rod(steel.lightened(0.35), at + Vector3(-0.07, y, z), at + Vector3(0, y, z), 0.035, 6)
+	for row in 2:
+		kit.rod(steel.lightened(0.1 * row), Vector3(face - 0.16, 4.3 + row * 0.3, -4.3), Vector3(face - 0.16, 4.3 + row * 0.3, 1.3), 0.09, 10)
+		for z: float in [-3.3, -1.2, 0.9]:
+			kit.box(steel.darkened(0.3), Vector3(0.24, 0.26, 0.1), Vector3(face - 0.1, 4.3 + row * 0.3, z))
+	for stripe in 12:
+		kit.box(DressKit.HAZARD if stripe % 2 == 0 else DressKit.DARK, Vector3(0.05, 0.2, 0.45), Vector3(face - 0.06, 0.12, -3.5 + stripe * 0.42))

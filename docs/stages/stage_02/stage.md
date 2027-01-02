@@ -22,7 +22,7 @@ Run by `src/stages/blockout/` from the `stage_02.csv` files in `gamedata/stages/
 | D. Reactor room | Interior | 214 to 282 |
 | E. Cooling towers | Exterior | 282 to 353 |
 
-At X 333 a gate shuts behind Hope, closing the arena. ARCLIGHT [fights](../../bosses/arclight.md) there.
+At X 333 a gate shuts behind Hope, closing the arena: the wrecked [control hall](../arena/arena.md#decor) of the station, in the dark, with no way out at its far end. ARCLIGHT waits in it unplugged, gives it its current back and [fights](../../bosses/arclight.md) there.
 
 ## Enemies
 

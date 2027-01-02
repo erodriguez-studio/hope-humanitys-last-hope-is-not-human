@@ -1,7 +1,7 @@
 id,name,description,icon_path,color
-damage,Damage,"+50% shot damage and +50% normal fire rate.",res://src/player/chips/icons/module_a.png,#ff5a4f
-recharge,Recharge,"40% faster charging. Press Down to store a full charge.",res://src/player/chips/icons/module_c.png,#ffd447
-defense,Defense,"35% less damage. A shield takes 55% of one hit.",res://src/player/chips/icons/module_b.png,#4f8dff
+damage,Damage,"+25% shot damage and +50% normal fire rate.",res://src/player/chips/icons/module_a.png,#ff5a4f
+recharge,Recharge,"25% faster charging. Press Down to store a full charge.",res://src/player/chips/icons/module_c.png,#ffd447
+defense,Defense,"25% less damage. A shield takes 55% of one hit.",res://src/player/chips/icons/module_b.png,#4f8dff
 stability,Stability,"+25% speed, jump and dash. 35% less knockback.",res://src/player/chips/icons/module_e.png,#ff9a3c
 life,Life,"More health, regeneration while still and item magnet.",res://src/player/chips/icons/module_d.png,#5fdc7a
 hyperbeam,Hyperbeam,"Hold [I / Y]: piercing beam, up to 3 s. 18 s cooldown.",res://src/player/chips/icons/module_f.png,#ff5fc0

@@ -30,6 +30,8 @@ The outline is Hope's, `Finish.OUTLINE` wide on every model; rubber and shade pa
 
 Veins and plate joints show only on shell parts (armor and trim), and only bosses have them. CHORUS, RELAY, ARCLIGHT, FOREMAN and SWITCHMAN set their own wear values in their `materials/`.
 
+`burnt` and `ember` of the shader cover a material in soot, patch by patch, with its edge alight; both are 0 unless a death uses them, as [ARCLIGHT](../../bosses/arclight.md)'s does.
+
 ## Behavior and hits
 
 A behavior can also decide that a hit does not interrupt it (it only blinks: every blow that does damage, the killing one included, turns the model white for a moment, `HitFlash`, as it does Hope), that its armor turns a shot level away (`deflects`) or that its hitbox changes shape. Projectiles are added under the enemy that fired them and move on their own.

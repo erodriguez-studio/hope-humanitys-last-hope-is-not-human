@@ -1,11 +1,11 @@
 id,chip,attribute,value
-damage_normal,damage,shot.normal.damage,1.5
-damage_partial,damage,shot.partial.damage,4.5
-damage_full,damage,shot.full.damage,7.5
+damage_normal,damage,shot.normal.damage,1.25
+damage_partial,damage,shot.partial.damage,3.75
+damage_full,damage,shot.full.damage,6.25
 damage_interval,damage,shot.normal.interval,0.1667
-recharge_partial,recharge,shot.partial.charge_time,0.72
-recharge_full,recharge,shot.full.charge_time,1.44
-defense_taken,defense,damage_taken,0.65
+recharge_partial,recharge,shot.partial.charge_time,0.9
+recharge_full,recharge,shot.full.charge_time,1.8
+defense_taken,defense,damage_taken,0.75
 stability_run,stability,run_speed,7.5
 stability_jump,stability,jump_height,3.25
 stability_dash,stability,dash_speed,16.25

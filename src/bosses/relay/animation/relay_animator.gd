@@ -3,7 +3,7 @@ extends RefCounted
 ## Poses of RELAY. Each state only says where its body wants to be: springs carry it there with its weight,
 ## its barrel and antennae trail behind, and its legs are solved to feet that stay planted.
 
-const Spring := preload("spring.gd")
+const Spring := preload("res://src/bosses/shared/animation/spring.gd")
 const RelayLegs := preload("relay_legs.gd")
 const RelayMouth := preload("res://src/bosses/relay/model/relay_mouth.gd")
 const RelayBay := preload("res://src/bosses/relay/model/relay_bay.gd")

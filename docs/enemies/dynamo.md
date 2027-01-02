@@ -2,7 +2,7 @@
 
 A floating armored sphere with one eye: eight shells over a caged core, tesla coils on top, electrodes underneath and two gyroscope rings.
 
-It floats low and drifts toward Hope. It opens its shells, charges a lime ball of electricity and throws it straight at Hope's upper chest: the ball moves slowly, and flies until it hurts Hope, leaves the screen or dies out against a wall or floor. It disappears on touching her, even while she cannot be hurt. A hit interrupts the charge.
+It floats low and drifts toward Hope. It opens its shells, charges a lime ball of electricity and throws it straight at Hope's upper chest: the ball moves slowly, and flies until it hurts Hope, leaves the screen or dies out against a wall or floor. It disappears on touching her, even while she cannot be hurt. A hit does not interrupt the attack: it only makes it blink.
 
 Its hum (quieter the further it is), the charge, the throw, the crackling ball and shutting down are heard (`src/enemies/dynamo/audio/`, generated on ElevenLabs; volumes in `gamedata/enemies/dynamo/audio.csv`).
 

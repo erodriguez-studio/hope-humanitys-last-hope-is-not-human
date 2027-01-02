@@ -9,8 +9,7 @@ var _arcs: Array[Node3D] = []
 var _light := OmniLight3D.new()
 
 
-func _init() -> void:
-	var color: Color = ConfigService.enemy_palette["dynamo_energy"]
+func _init(color: Color = ConfigService.enemy_palette["dynamo_energy"]) -> void:
 	Shapes.sphere(self, RADIUS * 0.55, Vector3.ZERO, CelMaterials.glow(color.lerp(Color.WHITE, 0.6), 2.6))
 	Shapes.sphere(self, RADIUS * 1.5, Vector3.ZERO, CelMaterials.beam(color, 0.2))
 	var material := CelMaterials.glow(color.lerp(Color.WHITE, 0.3), 2.2)

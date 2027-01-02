@@ -1,7 +1,7 @@
 class_name BossEncounter
 extends Node3D
-## The boss at the end of a stage: the gate shuts behind Hope, the alarm sounds off, the boss drops in, or
-## comes in by the door of the far wall, and its health fills; then control is given back and the fight runs until the boss is destroyed.
+## The boss at the end of a stage: the gate shuts behind Hope, the alarm sounds off, the boss drops in, comes
+## in by the door of the far wall or wakes up where it was, and its health fills; then control is given back and the fight runs until the boss is destroyed.
 
 enum Phase { WAITING, CLOSING, WARNING, ARRIVING, FILLING, FIGHT, DEFEATED }
 
@@ -48,6 +48,13 @@ func started() -> bool:
 	return phase != Phase.WAITING
 
 
+## How much current the arena has: none until a boss asleep in it gives it.
+func power() -> float:
+	if not definition.asleep:
+		return 1.0
+	return _boss.power() if is_instance_valid(_boss) else 0.0
+
+
 ## Straight to the warning, for a boss that follows another in the same shut arena, Hope already in place.
 func start_shut() -> void:
 	player.set_physics_process(false)
@@ -63,6 +70,8 @@ func _physics_process(delta: float) -> void:
 		Phase.WAITING:
 			if player.position.x >= definition.trigger_x and player.position.y >= floor_y - 0.5 and player.is_on_floor():
 				player.set_physics_process(false)
+				if definition.asleep:
+					_spawn()
 				_to(Phase.CLOSING)
 		Phase.CLOSING:
 			var there := player.run_in(definition.stop_x, delta)
@@ -74,7 +83,8 @@ func _physics_process(delta: float) -> void:
 			player.run_in(definition.stop_x, delta)
 			if _time >= definition.warning_time:
 				_banner.queue_free()
-				_spawn()
+				if _boss == null:
+					_spawn()
 				_to(Phase.ARRIVING)
 		Phase.ARRIVING:
 			player.run_in(definition.stop_x, delta)
@@ -83,7 +93,8 @@ func _physics_process(delta: float) -> void:
 			if _by_door():
 				far_door.open(_time / definition.door_time)
 			if share >= 1.0:
-				_trembling = 0.35 if _by_door() else 0.7
+				if not definition.asleep:
+					_trembling = 0.35 if _by_door() else 0.7
 				_boss.arrive()
 				_bar = BossHealthBar.new()
 				_bar.boss_name = definition.name

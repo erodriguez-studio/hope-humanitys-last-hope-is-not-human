@@ -1,0 +1,14 @@
+id,volume_db
+step,-16.0
+leap,-13.0
+land,-11.0
+floor_charge,-7.0
+floor_burn,-10.0
+orbs_charge,-10.0
+orbs_throw,-9.0
+orb,-14.0
+coil_charge,-9.0
+coil_strike,-8.0
+shock,-9.0
+death,-8.0
+collapse,-8.0

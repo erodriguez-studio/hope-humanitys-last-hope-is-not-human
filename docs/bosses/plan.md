@@ -6,7 +6,7 @@ The approved boss of each stage. Names are provisional. All are built and have t
 | --- | --- | --- | --- | --- | --- |
 | 00 | [LANDCRUSHER](landcrusher.md) | Demolition unit | Hook, charge, leap | The basics | - |
 | 01 | [RELAY](relay.md) | Heavy one-eyed antenna spider that climbs walls and ceiling | A live web from its mouth, small spiders from its hatch along the floor, a red beam from its eye swept from high on a wall, a charge along the floor; the charge or the beam follows a web that catches her | Timing jumps | Phase |
-| 02 | [ARCLIGHT](arclight.md) | Maintenance unit with coils | Electrified floor, low and high arcs, charge | Reading the floor | Recharge |
+| 02 | [ARCLIGHT](arclight.md) | Maintenance unit with coils | Electrified floor, coils in the roof, three balls at once | Taking to the walls and reflexes | Recharge |
 | 03 | [STOCKPILE](stockpile.md) | Heavy forklift | Thrown crates that stay as cover, ramming charge, fork | Managing space | Life |
 | 04 | [SWITCHMAN](switchman.md) | Shunting locomotive with arms | Crosses the room, coupling grab, lane signals | Dash and wall jump | Stability |
 | 05 | [FOREMAN](foreman.md) | Assembly mech with crane arms | Press, laser welding, small exploding robots | Moving and prioritising | Damage |

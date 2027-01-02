@@ -167,7 +167,8 @@ func _apply(delta: float) -> void:
 	for index in 2:
 		_rig.shoulders[index].position = _rig.shoulder_rest[index]
 		_rig.shoulders[index].basis = Basis.from_euler(_pose.arms[index])
-		_rig.elbows[index].rotation = Vector3(-_pose.elbows[index], 0, 0)
+		# A fresh basis: setting rotation would keep the scale error the aim leaves, and it grows every frame.
+		_rig.elbows[index].basis = Basis(Vector3.RIGHT, -_pose.elbows[index])
 		_solve_leg(index)
 	_rig.wrists[1].rotation.x = -_pose.wrist
 	if _aim_weight > 0.0:

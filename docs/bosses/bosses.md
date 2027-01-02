@@ -6,7 +6,7 @@ One per stage, fought in its arena. The approved list of all of them is the [bos
 | --- | --- | --- |
 | [LANDCRUSHER](landcrusher.md) | 00 | Hook, charge, leap |
 | [RELAY](relay.md) | 01 | Live web from its mouth, small spiders from its hatch, a red beam from its eye swept from high on a wall, a charge along the floor |
-| [ARCLIGHT](arclight.md) | 02 | Electrified floor, arcs, charge |
+| [ARCLIGHT](arclight.md) | 02 | Electrified floor, coils in the roof, three balls at once |
 | [STOCKPILE](stockpile.md) | 03 | Thrown crates, ram, fork |
 | [SWITCHMAN](switchman.md) | 04 | Crossing, coupling grab, lane wagons |
 | [FOREMAN](foreman.md) | 05 | Presses, welded seam, exploding robots |
@@ -22,7 +22,7 @@ One per stage, fought in its arena. The approved list of all of them is the [bos
 
 The bosses of stages 01–05 and 07–11, CHORUS's final form among them, share one rhythm (`BossFight`); LANDCRUSHER and BULWARK have their own.
 
-- It walks at Hope (`walk_speed`, stopping `keep_distance` away; RELAY crawls back and forth over the floor instead), waits `attack_cooldown` and picks an attack, never the same one three times running (RELAY weighs them). It never flinches.
+- It walks at Hope (`walk_speed`, stopping `keep_distance` away; RELAY crawls back and forth over the floor instead), waits `attack_cooldown` and picks an attack, never the same one three times running (RELAY and ARCLIGHT weigh them). It never flinches.
 - Every blow is marked before it lands. `<attack>_windup`, `<attack>_length` and `<attack>_interval` time each attack; `windup` and `length` serve those without their own.
 - It leaps to where it throws an attack from (`travel_time`, `hop_height`), harmless on the way. Horizontal attacks start from the end of the arena across from Hope.
 - A rush can start anywhere. It hurts on meeting Hope (`charge_damage`) and can be jumped (`charge_height`).
@@ -39,7 +39,7 @@ The bosses of stages 01–05 and 07–11, CHORUS's final form among them, share 
 | `src/bosses/shared/behavior/` | `Boss`, which every boss extends, and `BossFight`, the rhythm above |
 | `src/bosses/shared/visual/` | `BossVisual` and `BossStats` |
 | `src/bosses/shared/model/` | `MechaParts`: the armor plates, joints, cables, thrusters, and hands the boss models are built from |
-| `src/bosses/shared/animation/` | `MechaGait`: the jointed legs and walk of the standing mechs |
+| `src/bosses/shared/animation/` | `MechaGait`, the jointed legs and walk of the standing mechs, and `spring.gd`, which gives a pose its weight (RELAY, ARCLIGHT) |
 | `src/bosses/shared/hazards/` | What their attacks leave in the arena: zones, beams, blasts, waves, runners and warning flares |
 | `src/bosses/shared/encounter/` | The gate, warning, health panel and `BossCatalog` |
 | `gamedata/bosses/<boss>/` | Its values |

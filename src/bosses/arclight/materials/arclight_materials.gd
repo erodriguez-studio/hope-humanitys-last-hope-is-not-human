@@ -1,5 +1,5 @@
 class_name ArclightMaterials
-## ARCLIGHT's surfaces: worn paint and steel and the ceramic of its coil rings. No outlines.
+## ARCLIGHT's surfaces: worn paint and steel and the ceramic of its coil rings.
 
 
 static func apply(boss: ArclightVisual) -> void:

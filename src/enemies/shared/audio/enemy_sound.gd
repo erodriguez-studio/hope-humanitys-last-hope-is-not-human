@@ -22,6 +22,18 @@ func _init(streams: Dictionary, levels: Dictionary, loops: Array = [], voices: i
 		_players[id] = player
 
 
+## The volumes in the table at `path`, by sound.
+static func volumes(path: String) -> Dictionary:
+	var errors: PackedStringArray = []
+	var schema: Array[ColumnSpec] = [ColumnSpec.id("id"), ColumnSpec.number("volume_db", -80.0)]
+	var result := {}
+	for row in CsvTableLoader.load_table(path, schema, errors):
+		result[row["id"]] = row["volume_db"]
+	for message in errors:
+		push_error("Configuration error: " + message)
+	return result
+
+
 func play(id: String) -> void:
 	# Headless runs have no audio output and would leak the playback on exit.
 	if AudioServer.get_driver_name() != "Dummy" and is_inside_tree():

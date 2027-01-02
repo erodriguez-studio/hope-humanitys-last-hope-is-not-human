@@ -1,7 +1,7 @@
 class_name Dynamo
 extends Enemy
 ## Floats low and drifts toward Hope, throwing slow balls of electricity that close off the stage.
-## A hit interrupts its charge.
+## A hit does not interrupt its attack.
 
 func _create_visual() -> EnemyVisual:
 	return DynamoVisual.new()
@@ -13,6 +13,11 @@ func _hitbox_size() -> Vector3:
 
 func _hitbox_center() -> Vector3:
 	return Vector3(0, ConfigService.dynamo.hover_height, 0)
+
+
+## Hits only make it blink while it attacks.
+func _flinches() -> bool:
+	return visual.state != EnemyVisual.State.ATTACK
 
 
 func _think(delta: float) -> void:

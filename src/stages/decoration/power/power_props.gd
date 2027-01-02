@@ -35,7 +35,7 @@ static func build(kind: String, k: DressKit) -> void:
 
 
 ## A porcelain insulator: sheds stacked on a rod.
-static func _insulator(k: DressKit, at: Vector3, radius: float, count: int) -> void:
+static func insulator(k: DressKit, at: Vector3, radius: float, count: int) -> void:
 	for index in count:
 		var wide := radius * (1.0 - index * 0.07)
 		k.loft(MetalParts.PORCELAIN, [Vector4(0, wide, wide, 0), Vector4(0.035, wide * 0.9, wide * 0.9, 0), Vector4(0.085, wide * 0.42, wide * 0.42, 0)], at + Vector3(0, index * 0.095, 0), Vector3.ZERO, 14, true)
@@ -65,7 +65,7 @@ static func _transformer(k: DressKit) -> void:
 	# Bushings and the bars that leave them.
 	for x: float in [-0.5, 0.0, 0.5]:
 		k.cyl(paint.darkened(0.2), 0.14, 0.08, Vector3(x, 1.64, 0))
-		_insulator(k, Vector3(x, 1.68, 0), 0.13, 4)
+		insulator(k, Vector3(x, 1.68, 0), 0.13, 4)
 	k.path(COPPER, [Vector3(-0.5, 2.14, 0), Vector3(-0.25, 1.98, 0.14), Vector3(0.0, 2.14, 0)], 0.022)
 	k.path(COPPER, [Vector3(0.0, 2.14, 0), Vector3(0.25, 1.98, 0.14), Vector3(0.5, 2.14, 0)], 0.022)
 	# Oil conservator on its bracket.
@@ -93,7 +93,7 @@ static func _coil(k: DressKit) -> void:
 	k.box(zone.trim, Vector3(1.12, 0.22, 0.68), Vector3(0, 0.29, 0), Vector3.ZERO, 0.05)
 	MetalParts.corners(k, MetalParts.STEEL, Vector3(0, 0.29, 0.345), Vector2(1.12, 0.22), 0.06, 0.024)
 	MetalParts.nameplate(k, "CAP BANK", Vector3(0, 0.29, 0.346), Vector2(0.4, 0.09))
-	_insulator(k, Vector3(0, 0.4, 0), 0.24, 3)
+	insulator(k, Vector3(0, 0.4, 0), 0.24, 3)
 	k.cyl(zone.trim.darkened(0.25), 0.15, 1.3, Vector3(0, 1.34, 0))
 	# The winding, turn by turn, in three guard rods.
 	for turn in 17:

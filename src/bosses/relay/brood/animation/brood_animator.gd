@@ -2,7 +2,7 @@ extends RefCounted
 ## Poses of RELAY's brood on the joints of a Mortar: dropping out of the hatch with its legs gathered,
 ## landing on them and scurrying, four legs at a time, low and fast.
 
-const Spring := preload("res://src/bosses/relay/animation/spring.gd")
+const Spring := preload("res://src/bosses/shared/animation/spring.gd")
 ## When each leg steps, as a share of the stride: two sets of four that take turns.
 const STEPS: Array[float] = [0.0, 0.5, 0.55, 0.05, 0.1, 0.6, 0.65, 0.15]
 const SWING := 0.4

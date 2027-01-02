@@ -3,3 +3,5 @@ view,windows
 wall,tile
 height,6.0
 decor,none
+far_wall,door
+asleep_light,1.0

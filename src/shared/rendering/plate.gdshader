@@ -27,6 +27,9 @@ uniform float rig = 0.0;
 // Light that wraps the silhouette, to set a model apart from what is behind it; 0 has none.
 uniform vec4 edge_light : source_color = vec4(0.45, 0.6, 0.95, 1.0);
 uniform float edge = 0.0;
+// How much of it the soot has covered, creeping in patches, and how hot the edge of the soot still glows.
+uniform float burnt = 0.0;
+uniform float ember = 0.0;
 
 varying vec3 local_position;
 varying vec3 local_normal;
@@ -96,9 +99,21 @@ void fragment() {
 		color *= 1.0 - 0.65 * (1.0 - smoothstep(0.015, 0.06, wave)) * where;
 		glowing = corrupt.rgb * (1.0 - smoothstep(0.003, 0.013, wave)) * where * (1.0 + 0.6 * sin(TIME * 3.0 + broad * 14.0));
 	}
+	float soot = 0.0;
+	if (burnt > 0.0) {
+		float creep = fbm(p * 1.9 + 41.0) + 0.12 * (noise(p * 13.0) - 0.5);
+		float front = mix(0.86, 0.08, burnt);
+		soot = smoothstep(front - 0.03, front + 0.03, creep);
+		float scorched = smoothstep(front - 0.22, front, creep);
+		color = mix(color * mix(vec3(1.0), vec3(0.34, 0.28, 0.25), scorched), vec3(0.014, 0.012, 0.012) * (0.5 + broad), soot);
+		float hot = smoothstep(front - 0.012, front + 0.008, creep) * (1.0 - smoothstep(front + 0.008, front + 0.045, creep));
+		// Only here and there is the edge still alight.
+		hot *= smoothstep(0.42, 0.66, noise(p * 3.1 + vec3(0.0, TIME * 0.5, 7.0)));
+		glowing = glowing * (1.0 - soot) + vec3(1.0, 0.24, 0.04) * hot * ember * 2.0;
+	}
 	ALBEDO = color;
-	METALLIC = mix(metal, 0.7, chip);
-	ROUGHNESS = clamp(rough + 0.3 * dirt * grime - 0.2 * chip, 0.15, 1.0);
+	METALLIC = mix(metal, 0.7, chip) * (1.0 - soot);
+	ROUGHNESS = mix(clamp(rough + 0.3 * dirt * grime - 0.2 * chip, 0.15, 1.0), 0.95, soot);
 	float up = normalize(world_normal).y * 0.5 + 0.5;
 	float rim = pow(1.0 - clamp(dot(normalize(NORMAL), VIEW), 0.0, 1.0), 3.0);
 	EMISSION = glowing + color * mix(ground.rgb, sky.rgb, up) + corrupt.rgb * rim * 0.045 + edge_light.rgb * rim * edge;

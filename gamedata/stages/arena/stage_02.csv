@@ -1,5 +1,7 @@
 key,value
-view,bars
+view,flanks
 wall,metal
 height,6.0
-decor,none
+decor,power
+far_wall,solid
+asleep_light,0.34

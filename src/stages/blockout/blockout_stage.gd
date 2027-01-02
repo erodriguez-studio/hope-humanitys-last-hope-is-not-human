@@ -12,10 +12,13 @@ const DOOR_TIME := 0.7
 const WARNING_TIME := 2.6
 const DROP_TIME := 0.55
 const FILL_TIME := 1.4
+## How far before the gate, and past it, the camera goes into the light of an arena without current.
+const DUSK := Vector2(-7.0, 1.0)
 ## How far from the far wall the boss lands.
 const BOSS_INSET := 4.0
 ## Ground drawn past both ends of the route, so the camera never shows its edge.
 const APRON := 16.0
+const ArenaDecor := preload("res://src/stages/arena/decor/arena_decor.gd")
 ## The track of every boss fight, Stage 00's.
 const BOSS_TRACK := preload("res://scenes/stages/stage_00/boss_music.ogg")
 
@@ -35,7 +38,7 @@ var _arena_time := 0.0
 var _door := Vector2.ZERO
 var _gate := BossGate.new()
 var _room: ArenaDefinition
-## The one in the far wall, which some bosses come in by.
+## The one in the far wall, which some bosses come in by; null if the wall is solid.
 var _far_door: ArenaDoor
 var _banner: WarningBanner
 var _layer := CanvasLayer.new()
@@ -122,6 +125,17 @@ func _physics_process(delta: float) -> void:
 	_camera.position = _camera.position.lerp(_camera_goal(), 1.0 - exp(-ConfigService.camera.follow_rate * delta))
 	if _boss != null:
 		_camera.position += _boss.shake
+		_light_arena()
+
+
+## An arena whose boss waits asleep is in the dark until it gives it current.
+func _light_arena() -> void:
+	if _room.asleep_light >= 1.0:
+		return
+	var power := _boss.power()
+	get_tree().call_group(ArenaDecor.DecorMotion.POWERED, "set_power", power)
+	var inside := smoothstep(_door.x + DUSK.x, _door.x + DUSK.y, _camera.position.x)
+	_mood.dim(lerpf(1.0, lerpf(_room.asleep_light, 1.0, power), inside))
 
 
 ## Well down a pit, or below everything.
@@ -171,6 +185,7 @@ func _add_encounter(unit: Dictionary) -> void:
 	definition.warning_time = WARNING_TIME
 	definition.drop_time = stats.values.get("arrival_time", DROP_TIME)
 	definition.fill_time = FILL_TIME
+	definition.asleep = stats.values.get("asleep", 0.0) > 0.0
 	_boss = BossEncounter.new()
 	_boss.player = _player
 	_boss.definition = definition

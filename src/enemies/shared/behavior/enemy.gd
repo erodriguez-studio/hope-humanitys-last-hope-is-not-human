@@ -45,7 +45,8 @@ func _physics_process(delta: float) -> void:
 	if not passive and visual.state != EnemyVisual.State.HURT:
 		_think(delta)
 	if not passive and _contact_damage() > 0.0 and _touches(global_position + _hitbox_center(), _hitbox_size()):
-		target.hurt(_contact_damage(), global_position.x)
+		if target.hurt(_contact_damage(), global_position.x):
+			_touched()
 
 
 func take_damage(amount: float) -> void:
@@ -175,6 +176,11 @@ func _hitbox_center() -> Vector3:
 
 func _contact_damage() -> float:
 	return visual.definition.contact_damage
+
+
+## Hope was hurt by running into it.
+func _touched() -> void:
+	pass
 
 
 ## True for one that is never removed once destroyed.

@@ -19,6 +19,8 @@ var warning_time: float
 var warning_volume_db: float
 var drop_time: float
 var fill_time: float
+## Whether it is already there as the gate shuts, asleep, and wakes up after the warning. Not in the file.
+var asleep := false
 
 
 static func schema() -> Array[ColumnSpec]:

@@ -3,3 +3,5 @@ view,panorama
 wall,panels
 height,6.0
 decor,comms
+far_wall,door
+asleep_light,1.0

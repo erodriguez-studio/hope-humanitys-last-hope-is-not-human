@@ -27,7 +27,7 @@ It picks each attack by its weight (`web_weight`, `brood_weight`, `sweep_weight`
 
 ## Animation
 
-`animation/relay_animator.gd` only says where its body wants to be in each state; `spring.gd` takes it there with weight, and its barrel, antennae and radar trail behind. `relay_legs.gd` bends each leg to a foot that stays planted, three at a time as it walks, at the pace of its speed.
+`animation/relay_animator.gd` only says where its body wants to be in each state; the shared `spring.gd` takes it there with weight, and its barrel, antennae and radar trail behind. `relay_legs.gd` bends each leg to a foot that stays planted, three at a time as it walks, at the pace of its speed.
 
 | Moment | What it does |
 | --- | --- |

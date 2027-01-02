@@ -50,6 +50,11 @@ func setup(values: Dictionary, stage_zones: Array[DressingZone]) -> void:
 	add_child(_sun)
 
 
+## `share` of its light, sky and lamps alike; what glows on its own hardly loses any.
+func dim(share: float) -> void:
+	_environment.tonemap_exposure = share
+
+
 ## The particles of every kind of air the zones ask for, following `eye`.
 func follow(eye: Camera3D) -> void:
 	camera = eye

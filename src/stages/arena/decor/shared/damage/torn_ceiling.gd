@@ -2,7 +2,7 @@
 ## the cables that fell out of it, some of them live. The holes fall on the panels the roof has painted
 ## (`slab_ceiling.gdshader`).
 
-const CommsMotion := preload("../motion/comms_motion.gd")
+const DecorMotion := preload("../motion/decor_motion.gd")
 const PANEL := Vector2(2.0, 1.5)
 ## How much darker than the walls the panels are, as the roof is.
 const SHADE := 0.42
@@ -13,26 +13,15 @@ const COPPER := Color(0.72, 0.38, 0.16)
 enum Left { NOTHING, EDGE, CORNER }
 
 
-static func build(kit: DressKit, width: float, height: float, motion: CommsMotion) -> void:
-	# Over the recorders, a wide one past the board and one by the far wall.
-	var near := _cell(kit, width * 0.3)
-	var wide := _cell(kit, width * 0.62)
-	_tear(kit, Vector3(near, height, -3.0), motion, Left.EDGE, -0.3)
-	_tear(kit, Vector3(near - PANEL.x, height, -4.5), motion, Left.NOTHING, 0.0)
-	_tear(kit, Vector3(wide, height, -3.0), motion, Left.CORNER, 0.6)
-	_tear(kit, Vector3(wide + PANEL.x, height, -3.0), motion, Left.NOTHING, 0.0)
-	_tear(kit, Vector3(wide, height, -4.5), motion, Left.NOTHING, 0.0)
-	_tear(kit, Vector3(_cell(kit, width * 0.91), height, -3.0), motion, Left.EDGE, 0.16)
-
-
 ## Left edge, in the room, of the painted panel that holds `x`.
-static func _cell(kit: DressKit, x: float) -> float:
+static func cell(kit: DressKit, x: float) -> float:
 	var door := kit.root.position.x
 	return floorf((door + x) / PANEL.x) * PANEL.x - door
 
 
-## One panel gone; `origin` is the back left corner of its place.
-static func _tear(kit: DressKit, origin: Vector3, motion: CommsMotion, left: Left, roll: float) -> void:
+## One panel gone; `origin` is the back left corner of its place, its X a `cell`, and `roll` how crooked what is
+## left of it hangs.
+static func tear(kit: DressKit, origin: Vector3, motion: DecorMotion, left: Left, roll: float) -> void:
 	var random := kit.random
 	# Ragged all the way round, in the plane of the roof.
 	var hole: Array[Vector2] = []
@@ -65,7 +54,7 @@ static func _tear(kit: DressKit, origin: Vector3, motion: CommsMotion, left: Lef
 
 
 ## The panel itself, its painted face to the camera.
-static func _panel(kit: DressKit, origin: Vector3, motion: CommsMotion, left: Left, roll: float) -> void:
+static func _panel(kit: DressKit, origin: Vector3, motion: DecorMotion, left: Left, roll: float) -> void:
 	var skin := kit.zone.base.darkened(SHADE)
 	var frame := kit.zone.trim.darkened(0.3)
 	var size := Vector2(PANEL.x - 0.12, PANEL.y - 0.1)
@@ -84,7 +73,7 @@ static func _panel(kit: DressKit, origin: Vector3, motion: CommsMotion, left: Le
 
 
 ## A spill of cables out of one hole: most end in bare copper, one loops back up.
-static func _cables(kit: DressKit, origin: Vector3, motion: CommsMotion, count: int) -> void:
+static func _cables(kit: DressKit, origin: Vector3, motion: DecorMotion, count: int) -> void:
 	var random := kit.random
 	var skins: Array[Color] = [DressKit.DARK, DressKit.DARK.lightened(0.12), ServerParts.LEAD[0].darkened(0.35), ServerParts.LEAD[1].darkened(0.45), ServerParts.LEAD[2].darkened(0.4)]
 	var loose: float = motion.values.get("cable_sway", 0.0)

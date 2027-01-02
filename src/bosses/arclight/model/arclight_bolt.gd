@@ -7,7 +7,7 @@ const STRAY: Array[Vector3] = [Vector3(0.3, 0.8, 0.2), Vector3(-0.2, -0.9, 0.1),
 
 
 ## `stray` is the size of the zigzag and `seed` picks one of its shapes.
-static func build(b: MeshBuilder, material: Material, points: Array, stray: float, seed: int) -> void:
+static func build(b: MeshBuilder, material: Material, points: Array, stray: float, seed: int, radius: float = 0.008) -> void:
 	var step := seed
 	for index in points.size() - 1:
 		var from: Vector3 = points[index]
@@ -16,6 +16,6 @@ static func build(b: MeshBuilder, material: Material, points: Array, stray: floa
 			var next: Vector3 = from.lerp(points[index + 1], piece / 4.0)
 			if piece < 4:
 				next += STRAY[(step + piece) % STRAY.size()] * stray
-			b.rod(material, last, next, 0.008, 4)
+			b.rod(material, last, next, radius, 4)
 			last = next
 		step += 3

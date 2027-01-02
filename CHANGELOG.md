@@ -28,3 +28,5 @@
 - Enemies, bosses and items with a new worn metal look.
 - Hope reacts to being thrown and caught.
 - A Lab to try chips against any enemy or boss.
+- ARCLIGHT wakes up in a wrecked control hall, with a new fight, sounds and death.
+- Upgrade Chips, Sentinel and Dynamo balance tweaks.
