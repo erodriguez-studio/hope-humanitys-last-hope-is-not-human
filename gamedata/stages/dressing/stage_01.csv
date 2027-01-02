@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,77,comms,outdoor,rubble,none,6b625c,565e68,d9772c,ffc27a,8c7c78,1.0,dust,ANTENNA STREET
+b,77,157,comms,indoor,machine,panels,56606e,39414c,d9772c,ffd9a0,747a8a,0.35,dust,RELAY BUILDING
+c,157,229,comms,outdoor,containers,none,6e5f58,5a5f6a,d9772c,ffbf70,8c7670,1.0,dust,NEAR STREET
+d,229,301,comms,indoor,rubble,concrete,5c6064,6a4638,d9772c,ffcf8a,726e78,0.4,dust,RELAY TOWER
+e,301,386,comms,outdoor,rubble,none,726460,5e5a62,e0843a,ffb867,96786c,1.1,dust,ANTENNA BASE

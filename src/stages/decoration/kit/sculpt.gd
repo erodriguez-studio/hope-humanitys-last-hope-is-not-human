@@ -5,6 +5,8 @@ extends RefCounted
 
 ## Rust on the parts added from now on.
 var rust := 0.0
+## Where the parts added from now on go, so a group can be turned or tilted as one.
+var frame := Transform3D.IDENTITY
 
 var _builder := MeshBuilder.new()
 var _ink: float
@@ -32,8 +34,14 @@ func cylinder(color: Color, radius: float, height: float, at: Vector3, turn := V
 
 
 ## A turned shape through cross sections (height, radius x, radius z, z offset): bowls and domes.
-func loft(color: Color, rings: Array, sides: int, at: Vector3, turn := Vector3.ZERO) -> void:
-	_builder.loft(_paint(color), rings, sides, _place(at, turn))
+## `smooth` rounds its shading.
+func loft(color: Color, rings: Array, sides: int, at: Vector3, turn := Vector3.ZERO, smooth := false) -> void:
+	_builder.loft(_paint(color), rings, sides, _place(at, turn), smooth)
+
+
+## A dish of `radius` and `depth`, open upright unless turned.
+func bowl(color: Color, radius: float, depth: float, at: Vector3, turn := Vector3.ZERO, sides: int = 22) -> void:
+	_builder.bowl(_paint(color), radius, depth, _place(at, turn), sides)
 
 
 ## A wheel, cap or bolt facing the camera.
@@ -48,7 +56,7 @@ func rod(color: Color, from: Vector3, to: Vector3, radius: float, sides: int = 6
 		return
 	var basis := Basis(Quaternion(Vector3.UP, span.normalized()))
 	var rings := [Vector4(-span.length() / 2.0, radius, radius, 0), Vector4(span.length() / 2.0, radius, radius, 0)]
-	_builder.loft(_paint(color), rings, sides, Transform3D(basis, (from + to) / 2.0))
+	_builder.loft(_paint(color), rings, sides, frame * Transform3D(basis, (from + to) / 2.0))
 
 
 ## Bars joined end to end: cables, rebar and bent pipes.
@@ -73,6 +81,10 @@ func glow(color: Color, size: Vector3, at: Vector3, turn := Vector3.ZERO, energy
 	_builder.box(Paint.glow(color, energy), size, _place(at, turn), 0.002)
 
 
+func is_empty() -> bool:
+	return _builder.is_empty()
+
+
 ## Adds what was built as one child of `parent`; `ground` is the world height it stands on.
 func commit(parent: Node3D, ground: float = -1000.0) -> MeshInstance3D:
 	var result := _builder.build(parent)
@@ -81,8 +93,9 @@ func commit(parent: Node3D, ground: float = -1000.0) -> MeshInstance3D:
 
 
 func _paint(color: Color) -> Material:
-	return Paint.surface(color, rust, _ink)
+	_builder.tint = Color(color, 1.0)
+	return Paint.surface(rust, _ink)
 
 
-static func _place(at: Vector3, turn: Vector3) -> Transform3D:
-	return Transform3D(Basis.from_euler(turn), at)
+func _place(at: Vector3, turn: Vector3) -> Transform3D:
+	return frame * Transform3D(Basis.from_euler(turn), at)

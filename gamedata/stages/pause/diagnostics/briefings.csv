@@ -1,0 +1,12 @@
+id,briefing,objective
+stage_01,The relay has been silent for months. Isolated shelters are waiting for a signal.,-
+stage_02,The northern grid is failing. Shelter batteries cannot sustain life support indefinitely.,-
+stage_03,Emergency stocks are running low. The depot still holds food and medical supplies.,-
+stage_04,The broken viaduct has cut off the evacuation route between recovered districts.,-
+stage_05,The foundry is still assembling androids. Every production cycle puts more units at risk.,-
+stage_06,The old airfield holds combat mechs that human pilots can still operate.,-
+stage_07,The sealed vault contains the surviving records of human history and technology.,-
+stage_08,The laboratory may hold the key to understanding why H.O.P.E resists infection.,-
+stage_09,Automated defenses are keeping the resistance outside the central installation.,Disable perimeter security and open a way inside.
+stage_10,The infected androids share a network deep beneath the installation.,Reach the communications hub and regain network control.
+stage_11,The entity coordinating the infected units is inside the core.,Neutralize the threat and assess whether the androids can be recovered.

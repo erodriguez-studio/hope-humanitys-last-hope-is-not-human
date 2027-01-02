@@ -1,0 +1,9 @@
+id,effect,use
+damage,"Every shot hits harder and the normal shot fires faster. The full charge turns red.","Always on. Shoot as usual: J, or X on a gamepad."
+recharge,"The cannon charges faster, and a full charge can be stored for later.","With a full charge, press Down to store it. The next shot fires it."
+defense,"Every hit hurts less. An energy shield also takes part of a hit, then recharges.","Always on. The shield comes back by itself after a while."
+stability,"Hope runs faster, jumps higher and dashes farther. Hits push her back less.","Always on."
+life,"More maximum health. Health comes back while standing still, and useful items fly to Hope.","Always on. Stand still on the ground for a moment to recover."
+hyperbeam,"A piercing beam that grows stronger the longer it fires. It has to recharge after each use.","Hold I, or Y on a gamepad. Let go early to recharge sooner."
+phase,"The dash now damages every enemy it runs through, and hits cannot stop it. They still hurt.","Dash into enemies: Shift or L, or B on a gamepad."
+sentinel,"A support drone follows Hope and fires at the nearest enemy it can see.","Always on. It aims and fires by itself."

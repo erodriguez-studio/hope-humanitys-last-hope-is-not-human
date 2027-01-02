@@ -1,6 +1,6 @@
 # Main stage panoramas
 
-Stages 01–11 each have one initial background plate. Their playable routes are still pending. The first row of each background CSV uses the same starting edge as Stage 00. Set the end of the pan from the actual camera limit when building each route. Place later transitions behind solid scenery.
+[Stage 01](../stage_01/stage.md) has three exterior paintings along its route. Stages 02–11 have an initial panorama each. Background tables live in `gamedata/stages/backgrounds/`. The first row of each background CSV uses the same starting edge as Stage 00. Set the end of the pan from the actual camera limit when building each route. Place later transitions behind solid scenery.
 
 These times guide lighting and do not impose a mission order. At 16:9 the existing background renderer shows about 76% of each painting at once. Keep the lower third free for foreground structures. Check player contrast against the foundry silhouettes and lab windows once the 3D route exists.
 

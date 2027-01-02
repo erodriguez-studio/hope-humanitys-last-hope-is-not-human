@@ -20,15 +20,10 @@ Three consecutive stages within the same installation, forming one continuous fi
 
 | Stage | Name |
 | --- | --- |
-| [09](../stages/stage_09/narrative.md) | Security Perimeter |
-| [10](../stages/stage_10/narrative.md) | Central Network |
-| [11](../stages/stage_11/narrative.md) | Main Core |
+| [09](../stages/stage_09/stage.md) | Security Perimeter |
+| [10](../stages/stage_10/stage.md) | Central Network |
+| [11](../stages/stage_11/stage.md) | Main Core |
 
 ## Narrative restrictions
 
-- The origin of the virus remains undefined.
-- The identity and motivations of the final antagonist remain undefined.
-- Hope's immunity and the reason behind his awakening remain unresolved.
-- The final outcome of the infection must not be established until the ending is designed.
-
-The final campaign represents humanity's first real opportunity to end the conflict and reclaim its future.
+The [open mysteries](campaign.md#open-mysteries) stay unresolved, as do the final antagonist and the outcome of the infection, until the ending is designed.

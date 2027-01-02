@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,80,power,outdoor,rubble,none,5c645e,4a5450,e0b020,cfe8b0,72807e,0.85,mist,POWER LINE ROAD
+b,80,148,power,indoor,machine,metal,52605c,37413f,e0b020,d8f0c0,6c7a78,0.3,dust,TURBINE HALL
+c,148,214,power,outdoor,machine,none,565e58,4e5854,e0b020,d8f0b8,72807c,0.85,mist,TRANSFORMER YARD
+d,214,282,power,indoor,bulkhead,panels,4e5a56,37443f,e05030,b8f0ff,647680,0.25,motes,REACTOR ROOM
+e,282,353,power,outdoor,machine,none,626a64,505a58,e0b020,d0e8d0,768280,0.9,mist,COOLING TOWERS

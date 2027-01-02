@@ -1,2 +1,4 @@
 id,from_x,edge_z,file
 relay,-100,0,relay.png
+relay_near,157,0,relay_near.png
+relay_close,301,0,relay_close.png

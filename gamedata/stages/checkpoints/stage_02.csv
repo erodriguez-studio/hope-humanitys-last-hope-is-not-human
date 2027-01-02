@@ -1,0 +1,6 @@
+id,zone,name,x,y
+point_0,A · Power line road,Power line road,0,0.1
+point_1,B · Turbine hall,Turbine hall,82,3.1
+point_2,C · Transformer yard,Transformer yard,150,-0.9
+point_3,D · Reactor room,Reactor room,216,1.1
+point_4,E · Cooling towers,Cooling towers,284,3.1

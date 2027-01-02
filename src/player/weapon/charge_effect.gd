@@ -3,6 +3,7 @@ extends Node3D
 ## The orb fills at the muzzle. A pair of light traces runs along the cannon arm.
 
 const ORB_GAP := 0.13
+const Lethal := preload("res://src/player/weapon/effects/lethal/lethal_shot.gd")
 
 var visual: HopeVisual
 var play_sound := true
@@ -27,8 +28,6 @@ func _ready() -> void:
 	loop.loop_begin = int(ConfigService.charge_sound_rise_time * loop.mix_rate)
 	loop.loop_end = int(loop.get_length() * loop.mix_rate)
 	_hum.stream = loop
-	# The build up ends as the charge fills, whatever its duration.
-	_hum.pitch_scale = ConfigService.charge_sound_rise_time / (ConfigService.shots[2].charge_time - ConfigService.animation.charge_delay)
 	add_child(_hum)
 	reset()
 
@@ -42,29 +41,39 @@ func reset() -> void:
 	visual.set_tremor(0.0)
 
 
-## Called after the arm has been posed, in gameplay and in the model viewer.
-func animate(charge: float, delta: float) -> void:
+## Called after the arm has been posed, in gameplay and in the model viewer. `held` is a full charge the
+## Recharge chip stored: the energy stays while the arm rests, silent and steady.
+func animate(charge: float, delta: float, held := false) -> void:
 	if charge < ConfigService.animation.charge_delay:
 		return
-	var full_time := ConfigService.shots[2].charge_time
-	var grown := clampf(charge / full_time, 0.0, 1.0)
-	var color := ConfigService.charge_colors.sample(grown)
+	var full_time := ChipLoadout.shot(ConfigService.shots[2], "charge_time")
+	var grown := 1.0 if held else clampf(charge / full_time, 0.0, 1.0)
+	var color := Lethal.charge_color(ConfigService.charge_colors.sample(grown), grown)
 	var swell := clampf(inverse_lerp(ConfigService.animation.charge_delay, full_time, charge), 0.0, 1.0)
 	_hum.volume_db = ConfigService.charge_sound_db + lerpf(ConfigService.charge_sound_start_db, 0.0, swell)
-	if not _hum.playing and play_sound and AudioServer.get_driver_name() != "Dummy":
+	# The build up ends as the charge fills, whatever its duration.
+	_hum.pitch_scale = ConfigService.charge_sound_rise_time / (full_time - ConfigService.animation.charge_delay)
+	if held:
+		_hum.stop()
+	elif not _hum.playing and play_sound and AudioServer.get_driver_name() != "Dummy":
 		_hum.play()
 	var muzzle := to_local(visual.muzzle.global_position)
 	visual.set_charge_glow(grown * 3.0)
 	# The orb is placed at the muzzle each tick, so it follows the shake.
-	visual.set_tremor(grown)
+	visual.set_tremor(0.0 if held else grown)
 	_orb.visible = true
-	_orb.position = muzzle + Vector3(visual.aim_direction() * ORB_GAP, 0, 0)
+	var ahead := Vector3(visual.aim_direction(), 0, 0)
+	if held:
+		# Past the barrel wherever it points, and toward the camera so the body does not hide it.
+		ahead = (muzzle - to_local(visual.elbow_point.global_position)).normalized() + Vector3.BACK
+	_orb.position = muzzle + ahead * ORB_GAP
+	_orb.set_core(Lethal.orb_core(grown))
 	_orb.animate(grown, color, delta)
 	_light.visible = true
 	_light.light_color = color
 	_light.position = _orb.position + Vector3.BACK * 0.3
 	_light.light_energy = lerpf(0.4, 1.8, grown)
-	_scan_arm(charge - ConfigService.shots[1].charge_time, color, grown)
+	_scan_arm(charge - ChipLoadout.shot(ConfigService.shots[1], "charge_time"), color, grown)
 
 
 func _scan_arm(elapsed: float, color: Color, grown: float) -> void:

@@ -16,8 +16,7 @@ Model: `src/enemies/watcher/`. Values: `gamedata/enemies/watcher/watcher.csv`.
 | `fire_interval` | Time between shots |
 | `aim_windup` | Charge before each shot |
 | `laser_time`, `attack_recover` | Duration of the beam and pause after it |
-| `laser_damage`, `laser_range`, `laser_width` | The beam |
-| `aim_height` | How far above Hope's feet it aims: her chest |
+| `laser_damage`, `laser_range`, `laser_width` | The beam; walls and floors cut it short |
 
 [Concept](../../src/enemies/watcher/reference/watcher_concept.png) and [render](../../src/enemies/watcher/reference/watcher_in_game.png).
 

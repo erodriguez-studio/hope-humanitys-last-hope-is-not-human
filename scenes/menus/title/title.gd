@@ -60,6 +60,8 @@ func _build_menu() -> void:
 	var new_game := _button("NEW GAME", SceneRouter.new_game)
 	menu.add_child(new_game)
 	menu.add_child(_button("MODELS", SceneRouter.show_models))
+	if OS.is_debug_build():
+		menu.add_child(_button("LAB", SceneRouter.show_lab))
 	menu.add_child(_button("QUIT", SceneRouter.quit))
 	new_game.grab_focus()
 	var version := _label(ProjectSettings.get_setting("application/config/version"), 18, Color(0.5, 0.5, 0.55))

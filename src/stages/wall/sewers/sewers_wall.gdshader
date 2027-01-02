@@ -3,7 +3,9 @@ shader_type spatial;
 // the stain the water left.
 render_mode unshaded, fog_disabled;
 
+#define UPWARD
 #include "res://src/shared/rendering/surface.gdshaderinc"
+#include "res://src/shared/rendering/wear.gdshaderinc"
 
 uniform vec3 tile_color : source_color;
 uniform vec3 base_color : source_color;
@@ -35,5 +37,5 @@ void fragment() {
 	color = mix(color, accent_color * 0.34, (1.0 - smoothstep(0.02, 0.16, abs(ragged - 1.12))) * noise(p * vec2(0.9, 3.0)));
 	color *= 1.0 - smoothstep(0.55, 0.9, noise(vec2(p.x * 2.5, p.y * 0.25))) * 0.4;
 	color *= mix(0.4, 1.0, smoothstep(-2.5, 0.4, p.y)) * mix(1.0, 0.6, smoothstep(4.0, 7.0, p.y));
-	ALBEDO = color;
+	ALBEDO = weathered(p, color, max(fwidth(p.x), fwidth(p.y)), 0.7);
 }

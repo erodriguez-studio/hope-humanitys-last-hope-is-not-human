@@ -1,0 +1,6 @@
+id,zone,name,x,y
+point_0,A · Outer wall,Outer wall,0,0.1
+point_1,B · Checkpoint,Checkpoint,100,4.1
+point_2,C · Watchtowers,Watchtowers,160,4.1
+point_3,D · Gate corridor,Gate corridor,232,-11.9
+point_4,E · Central courtyard,Central courtyard,354,-13.9

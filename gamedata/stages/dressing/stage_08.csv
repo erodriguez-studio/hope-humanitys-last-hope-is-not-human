@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,85,lab,outdoor,roots,none,a09880,6a7264,5a9c6a,ffe0a0,a0987c,1.05,leaves,OVERGROWN GARDEN
+b,85,157,lab,indoor,bulkhead,tile,9aa89a,5c6c64,4ab89a,e8fff0,929c94,0.35,dust,LABORATORIES
+c,157,229,lab,outdoor,roots,none,988e78,667060,5a9c6a,ffd890,a09478,1.05,leaves,SKY WALKWAYS
+d,229,301,lab,indoor,bulkhead,panels,7c8486,4a5458,c84848,b8f0ff,7a868e,0.25,mist,CONTAINMENT
+e,301,386,lab,outdoor,roots,none,9c9278,647062,5a9c6a,ffd488,a49676,1.1,leaves,BROKEN GREENHOUSE

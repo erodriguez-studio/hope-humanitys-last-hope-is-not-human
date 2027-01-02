@@ -3,7 +3,9 @@ shader_type spatial;
 // concrete above, split by structural ribs.
 render_mode unshaded, fog_disabled;
 
+#define UPWARD
 #include "res://src/shared/rendering/surface.gdshaderinc"
+#include "res://src/shared/rendering/wear.gdshaderinc"
 
 uniform vec3 tile_color : source_color;
 uniform vec3 base_color : source_color;
@@ -34,5 +36,5 @@ void fragment() {
 	color = mix(color, base_color * (abs(mod(p.x, 6.0) - 3.0) < 0.2 ? 1.25 : 0.7), rib);
 	color *= 1.0 - smoothstep(0.55, 0.9, noise(vec2(p.x * 2.5, p.y * 0.25))) * 0.35;
 	color *= mix(0.45, 1.0, smoothstep(-2.5, 0.4, p.y));
-	ALBEDO = color;
+	ALBEDO = weathered(p, color, max(fwidth(p.x), fwidth(p.y)), 0.7);
 }

@@ -1,0 +1,15 @@
+key,value
+health,150
+turn,0.8
+contact_damage,2
+detection_range,30
+hurt_time,0.2
+death_time,3.6
+smoke_time,2.6
+windup,0.9
+length,3.2
+attack_cooldown,1.4
+set_back,1.6
+rise_from,7.0
+hologram_damage,3
+bulwark_length,4.6

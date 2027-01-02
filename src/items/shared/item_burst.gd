@@ -32,7 +32,7 @@ func _init(color: Color, size: float) -> void:
 	var tints: Array[ShaderMaterial] = [soft, pale, CelMaterials.beam(ItemMaterials.shift(color, 0.09, 1.3, 1.0), 0.3)]
 	for index in STREAKS:
 		_streaks.append(Shapes.add(self, ball, Vector3.ZERO, tints[index % 3]))
-	var metal := ItemMaterials.metal(color.darkened(0.3), color, CelMaterials.outline(ConfigService.palette["ink"]))
+	var metal := ItemMaterials.metal(color.darkened(0.3), color)
 	for index in SHARDS:
 		var b := MeshBuilder.new()
 		var piece := size * (0.05 + 0.05 * _random(index, 1))

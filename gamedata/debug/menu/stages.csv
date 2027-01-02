@@ -1,0 +1,15 @@
+id,name,scene
+stage_select,Go to stage selection,res://scenes/menus/mission_select/mission_select.tscn
+lab,Lab,res://scenes/stages/lab/lab.tscn
+stage_00,Stage 00 - Dead Signal,res://scenes/stages/stage_00/stage_00.tscn
+stage_01,Stage 01 - Communication Tower,res://scenes/stages/stage_01/stage_01.tscn
+stage_02,Stage 02 - Power Station,res://scenes/stages/stage_02/stage_02.tscn
+stage_03,Stage 03 - Supply Center,res://scenes/stages/stage_03/stage_03.tscn
+stage_04,Stage 04 - Transportation Hub,res://scenes/stages/stage_04/stage_04.tscn
+stage_05,Stage 05 - Android Factory,res://scenes/stages/stage_05/stage_05.tscn
+stage_06,Stage 06 - Military Base,res://scenes/stages/stage_06/stage_06.tscn
+stage_07,Stage 07 - Data Center,res://scenes/stages/stage_07/stage_07.tscn
+stage_08,Stage 08 - Research Center,res://scenes/stages/stage_08/stage_08.tscn
+stage_09,Stage 09 - Security Perimeter,res://scenes/stages/stage_09/stage_09.tscn
+stage_10,Stage 10 - Central Network,res://scenes/stages/stage_10/stage_10.tscn
+stage_11,Stage 11 - Main Core,res://scenes/stages/stage_11/stage_11.tscn

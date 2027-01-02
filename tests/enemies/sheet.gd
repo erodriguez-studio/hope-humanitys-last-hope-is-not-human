@@ -170,7 +170,11 @@ func _boss_strips() -> void:
 ## One image per enemy and state, six moments from left to right.
 func _strips() -> void:
 	var names := ["idle", "move", "attack", "hurt", "death"]
-	for enemy: Array in [["worker", WorkerVisual, 1.5, 0.95], ["watcher", WatcherVisual, 2.6, -1.0], ["turret", TurretVisual, 1.8, 0.3]]:
+	for enemy: Array in [["worker", WorkerVisual, 1.5, 0.95], ["watcher", WatcherVisual, 2.6, -1.0], ["turret", TurretVisual, 1.8, 0.3],
+			["ripper", RipperVisual, 1.9, 0.95], ["blaster", BlasterVisual, 1.6, 0.95],
+			["mortar", MortarVisual, 4.6, 1.2],
+			["warden", WardenVisual, 3.4, 1.35],
+			["dynamo", DynamoVisual, 2.4, 1.4]]:
 		for state in EnemyVisual.State.values():
 			for frame in 6:
 				var visual := _add(enemy[1].new(), Vector3((frame - 2.5) * enemy[2], 0, 0)) as EnemyVisual

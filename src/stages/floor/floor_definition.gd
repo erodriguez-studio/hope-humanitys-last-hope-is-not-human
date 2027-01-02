@@ -11,6 +11,21 @@ var face: Color
 var accent: Color
 ## The ground is drawn at least this deep, whatever its collision, so no underside ever shows.
 var depth: float
+## Whether this stage has drops long enough to look down a tall face.
+var cliffs := false
+
+
+## The same colors on another kind of floor.
+func as_kind(other: String) -> FloorDefinition:
+	var definition := FloorDefinition.new()
+	definition.from_x = from_x
+	definition.kind = other
+	definition.surface = surface
+	definition.face = face
+	definition.accent = accent
+	definition.depth = depth
+	definition.cliffs = cliffs
+	return definition
 
 
 static func schema() -> Array[ColumnSpec]:

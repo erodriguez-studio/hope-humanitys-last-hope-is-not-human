@@ -8,6 +8,8 @@ uniform float energy = 1.0;
 uniform float core = 0.16;
 // Length of the beam for the ripple and the faded tip; 0 for a round glow.
 uniform float span = 0.0;
+// 0 keeps the beam solid up to its end.
+uniform float tip_fade = 1.0;
 varying float along;
 
 void vertex() {
@@ -24,7 +26,7 @@ void fragment() {
 	float tip = 1.0;
 	if (span > 0.0) {
 		ripple = 0.86 + 0.09 * sin(along * 23.0 - TIME * 60.0) + 0.05 * sin(along * 7.3 - TIME * 31.0);
-		tip = 1.0 - smoothstep(span * 0.7, span, along);
+		tip = 1.0 - smoothstep(span * 0.7, span, along) * tip_fade;
 	}
 	ALBEDO = (color.rgb * halo * 0.9 + mix(color.rgb, vec3(1.0), 0.85) * hot * 1.8) * energy * ripple;
 	ALPHA = tip;

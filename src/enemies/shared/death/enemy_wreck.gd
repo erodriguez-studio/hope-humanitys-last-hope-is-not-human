@@ -26,11 +26,14 @@ var _parts: Array[Part] = []
 
 
 ## Scatters every mesh under `body` into `owner`. `centred` parts tumble around their middle, for models
-## whose meshes do not have their joint at the origin.
-func _init(owner: Node3D, body: Node3D, centred: bool = false) -> void:
+## whose meshes do not have their joint at the origin. With `skip_hidden`, what the model keeps hidden,
+## such as an attack's beam, stays out of the wreck.
+func _init(owner: Node3D, body: Node3D, centred: bool = false, skip_hidden: bool = false) -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 11
 	for node: MeshInstance3D in body.find_children("*", "MeshInstance3D", true, false):
+		if skip_hidden and not node.is_visible_in_tree():
+			continue
 		var part := Part.new()
 		part.node = node
 		part.parent = node.get_parent()

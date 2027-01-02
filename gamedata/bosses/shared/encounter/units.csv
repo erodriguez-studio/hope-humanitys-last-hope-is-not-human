@@ -1,0 +1,12 @@
+id,unit,name,chip
+stage_01,relay,RELAY,phase
+stage_02,arclight,ARCLIGHT,recharge
+stage_03,stockpile,STOCKPILE,life
+stage_04,switchman,SWITCHMAN,stability
+stage_05,foreman,FOREMAN,damage
+stage_06,bulwark,BULWARK,defense
+stage_07,archivist,ARCHIVIST,hyperbeam
+stage_08,custodian,CUSTODIAN,sentinel
+stage_09,portcullis,PORTCULLIS,-
+stage_10,despair,DESPAIR,-
+stage_11,chorus,CHORUS,-

@@ -1,0 +1,17 @@
+key,value
+health,12.0
+contact_damage,1.0
+detection_range,12.0
+hurt_time,0.2
+death_time,1.0
+smoke_time,2.0
+move_speed,1.0
+hover_height,1.5
+charge_windup,1.1
+orb_speed,2.53
+hold_range,4.5
+aim_limit,45.0
+attack_recover,0.6
+orb_damage,3.0
+orb_radius,0.32
+attack_cooldown,1.6

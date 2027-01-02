@@ -21,10 +21,9 @@ func _build(root: Node3D) -> void:
 	var tier := definition.tier
 	_color = definition.color
 	_size = h
-	var outline := CelMaterials.outline(ConfigService.palette["ink"])
 	# Caps and fins in metal of the energy color; collars and bands in grey.
-	var armor := _metal(definition.color.darkened(definition.metal_shade), outline)
-	var frame := _metal(definition.ring_color, outline)
+	var armor := _metal(definition.color.darkened(definition.metal_shade))
+	var frame := _metal(definition.ring_color, "steel")
 	root.add_child(_body)
 	var b := MeshBuilder.new()
 	for index in 2:
@@ -34,6 +33,9 @@ func _build(root: Node3D) -> void:
 			Vector4(side * 0.27 * h, 0.25 * h, 0.25 * h, 0), Vector4(side * 0.38 * h, 0.24 * h, 0.24 * h, 0),
 			Vector4(side * 0.46 * h, 0.17 * h, 0.17 * h, 0), Vector4(side * 0.5 * h, 0.08 * h, 0.08 * h, 0)], 10)
 		b.cylinder(frame, 0.265 * h, 0.05 * h, MeshBuilder.place(0, side * 0.27 * h, 0), 10)
+		# Bolts round the collar and the seam of the dome.
+		EnemyParts.collar(b, frame, MeshBuilder.place(0, side * 0.27 * h, 0), 0.252 * h, 10, 0.016 * h)
+		b.loft(frame, [Vector4(side * 0.376 * h, 0.244 * h, 0.244 * h, 0), Vector4(side * 0.392 * h, 0.236 * h, 0.236 * h, 0)], 10)
 		root.add_child(_caps[index])
 		b.build(_caps[index])
 	var tube := CylinderMesh.new()
@@ -94,5 +96,5 @@ func _burst(amount: float) -> void:
 		_halo.scale = Vector3.ONE * maxf(1.0 - amount * 4.0, 0.01)
 
 
-func _metal(color: Color, outline: Material) -> ShaderMaterial:
-	return ItemMaterials.metal(color, definition.color, outline)
+func _metal(color: Color, material_kind: String = "paint") -> ShaderMaterial:
+	return ItemMaterials.metal(color, definition.color, material_kind)

@@ -1,6 +1,6 @@
 class_name Ceiling
 ## The visible roof of an underground zone and the walls that rise with it, flat and textured by
-## zone. No collision.
+## zone, and the slab over the rooms and galleries of stages 01 to 11. No collision of its own.
 
 const KINDS: Array[String] = ["metro", "sewers"]
 ## Half depth of the play blocks, and where the roof behind them ends.
@@ -50,6 +50,20 @@ static func ramp(parent: Node3D, shape: Vector4, zone: CeilingDefinition) -> voi
 	var builder := MeshBuilder.new()
 	builder.plate(material, outline, FRONT - BACK, MeshBuilder.place(0, 0, (FRONT + BACK) / 2.0), 0.0)
 	builder.build(body)
+
+
+## The solid over a room or a gallery of stages 01 to 11, from `bottom` up and as deep as the ground,
+## so its underside recedes as the metro's does. It casts no shadow: the lamps under it light the place.
+static func slab(parent: Node3D, from: float, to: float, bottom: float, height: float, color: Color, light: Color) -> void:
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://src/stages/ceiling/slab/slab_ceiling.gdshader")
+	material.set_shader_parameter("surface_color", color.darkened(0.3))
+	material.set_shader_parameter("face_color", color)
+	material.set_shader_parameter("accent_color", light)
+	material.set_shader_parameter("bottom_y", bottom)
+	var size := Vector3(to - from, height, FRONT - BACK)
+	var mesh := Shapes.box(parent, size, Vector3((from + to) / 2.0, bottom + height / 2.0, (FRONT + BACK) / 2.0), material)
+	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 ## A wall behind the route, standing on the local origin of `root`, in the ceiling's finish.

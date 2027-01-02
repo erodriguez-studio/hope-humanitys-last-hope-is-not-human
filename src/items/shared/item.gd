@@ -5,6 +5,7 @@ extends Area3D
 
 var visual: ItemVisual
 var _taken := false
+var _magnet := MagnetField.new()
 
 
 func _ready() -> void:
@@ -18,11 +19,16 @@ func _ready() -> void:
 	visual = _create_visual()
 	visual.position.y = definition.hover_height
 	add_child(visual)
+	add_child(_magnet)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _taken:
+		_magnet.visible = false
 		return
+	var hope := get_tree().get_first_node_in_group(Player.GROUP) as Player
+	if hope != null:
+		_magnet.pull(hope, _wanted(hope), delta)
 	for body in get_overlapping_bodies():
 		if body is Player and _apply(body as Player):
 			_taken = true
@@ -39,6 +45,11 @@ func _process(delta: float) -> void:
 
 func _create_visual() -> ItemVisual:
 	return ItemVisual.new()
+
+
+## False while the item would do nothing for Hope.
+func _wanted(_player: Player) -> bool:
+	return true
 
 
 ## True if the item was used.

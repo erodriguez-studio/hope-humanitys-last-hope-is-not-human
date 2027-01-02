@@ -7,10 +7,11 @@ static func check(bullet: Node3D, from: Vector3) -> bool:
 	if hope == null:
 		return false
 	var values := ConfigService.turret
-	var chest := hope.global_position + Vector3(0, 0.85, 0)
+	var half := hope.body_height() / 2.0
+	var chest := hope.global_position + Vector3(0, half, 0)
 	var nearest := Geometry3D.get_closest_point_to_segment(chest, from, bullet.global_position)
 	# Hope is taller than wide.
-	if absf(nearest.x - chest.x) < 0.35 + values.shot_radius and absf(nearest.y - chest.y) < 0.85:
+	if absf(nearest.x - chest.x) < 0.35 + values.shot_radius and absf(nearest.y - chest.y) < half:
 		hope.hurt(values.shot_damage, from.x)
 		return true
 	var ray := PhysicsRayQueryParameters3D.create(from, bullet.global_position, 1, [hope.get_rid()])

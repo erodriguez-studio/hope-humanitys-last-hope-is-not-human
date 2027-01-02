@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,78,perimeter,outdoor,bulkhead,none,6a5048,484048,e84830,ffb080,8c6a60,0.9,dust,OUTER WALL
+b,78,158,perimeter,indoor,bulkhead,concrete,5c5258,3a343c,e84830,ffc890,78686e,0.25,dust,SECURITY CHECKPOINT
+c,158,230,perimeter,outdoor,containers,none,644a46,463e46,e84830,ffa878,8a6660,0.9,dust,WATCHTOWERS
+d,230,302,perimeter,indoor,bulkhead,metal,504e5a,32303a,e84830,ff9878,72606c,0.2,dust,GATE CORRIDOR
+e,302,391,perimeter,outdoor,containers,none,6c524a,4a424a,e84830,ffb888,8e6c62,0.9,dust,CENTRAL COURTYARD

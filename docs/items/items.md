@@ -1,6 +1,6 @@
 # Items
 
-Items float over the ground and are taken by touching them. One that would do nothing stays in place. Code: `src/items/`. They can be seen in the [model viewer](../menus/model_viewer.md); they are not part of the game yet: no stage places them, and there is no lives system.
+Items float over the ground and are taken by touching them. One that would do nothing stays in place. The [Life chip](../player/chips/life.md) draws in the ones Hope can use. Code: `src/items/`. They can be seen in the [model viewer](../menus/model_viewer.md); no stage places them yet.
 
 | Item | Effect | Look |
 | --- | --- | --- |
@@ -12,7 +12,7 @@ Items float over the ground and are taken by touching them. One that would do no
 
 The capsules have a glass tube with particles rising inside. On pickup an item squashes, bursts into a star glint, streaks of energy, falling metal shards and healing crosses (`src/items/shared/item_burst.gd`), and a capsule throws its caps apart.
 
-Items have their own materials (`src/items/shared/`): glossy metal with a cool shadow and warm lights, and a glass of moving energy.
+Items use the shared [finish](../enemies/shared/technical.md#finish), `item` family: clean, little worn, outlined and with an edge light in their energy color. The glass of moving energy is their own (`src/items/shared/`).
 
 Healing is a share of `max_health`, rounded up (6, 12, 18 and 24 of 24 segments).
 

@@ -13,7 +13,7 @@ func _build(root: Node3D) -> void:
 	holder.scale = Vector3.ONE * definition.head_scale
 	root.add_child(holder)
 	var rig := HopeRig.new(holder)
-	HopeHead.build(rig, HopePalette.new())
+	HopeHead.build(rig, HopePalette.new("item"))
 	# Puts the middle of the helmet on the item's centre.
 	rig.hips.position.y = -0.66
 	_halo.mesh = _ball(definition.halo_radius)

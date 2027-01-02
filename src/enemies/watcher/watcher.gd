@@ -47,8 +47,7 @@ func _think(delta: float) -> void:
 
 
 func _aim() -> void:
-	# At her chest: _to_target ends lower, at her waist.
-	var to := _to_target() + Vector3(0, ConfigService.watcher.aim_height - 0.95, 0)
+	var to := _hope_chest() - global_position
 	visual.aim = Vector2(to.x, to.y).normalized()
 	visual.facing = 1.0 if to.x >= 0.0 else -1.0
 
@@ -58,9 +57,9 @@ func _burn() -> void:
 	var from := (visual as WatcherVisual).muzzle.global_position
 	# The eye sticks out toward the camera; the beam is judged on the play plane.
 	from.z = 0.0
-	var to := from + Vector3(visual.aim.x, visual.aim.y, 0) * values.laser_range
+	var to := from + Vector3(visual.aim.x, visual.aim.y, 0) * (visual as WatcherVisual).laser.reach(from, visual.aim)
 	# Against her whole height, or a beam aimed high would miss from low angles.
 	var closest := Geometry3D.get_closest_points_between_segments(from, to,
-		target.global_position + Vector3(0, 0.35, 0), target.global_position + Vector3(0, 1.5, 0))
+		target.global_position + Vector3(0, 0.35, 0), target.global_position + Vector3(0, target.body_height() - 0.2, 0))
 	if closest[0].distance_to(closest[1]) < 0.35 + values.laser_width:
 		target.hurt(values.laser_damage, global_position.x)

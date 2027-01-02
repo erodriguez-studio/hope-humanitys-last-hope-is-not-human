@@ -5,7 +5,6 @@ extends RefCounted
 const PANEL := Color("#0b1120")
 const SLOT := Color("#131c2f")
 const GUNMETAL := Color("#26384e")
-const EDGE := Color("#4f7fae")
 const ACCENT := Color("#f5ac59")
 const WARM := Color("#ffbf70")
 const TEXT := Color("#e4f4ff")

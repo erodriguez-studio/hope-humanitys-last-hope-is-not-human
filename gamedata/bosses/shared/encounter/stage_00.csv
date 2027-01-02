@@ -1,0 +1,13 @@
+key,value
+name,LANDCRUSHER
+unit,landcrusher
+door_x,338.3
+trigger_x,340.6
+stop_x,341.6
+boss_x,353.0
+arena_right,358.0
+door_time,0.7
+warning_time,2.6
+warning_volume_db,0
+drop_time,0.55
+fill_time,1.4

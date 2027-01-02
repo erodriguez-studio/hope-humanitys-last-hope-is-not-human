@@ -233,6 +233,6 @@ void fragment() {
 	} else {
 		color = cut(face_coords());
 	}
-	ALBEDO = color;
+	ALBEDO = finished(color, 0.35);
 	ROUGHNESS = 0.95;
 }

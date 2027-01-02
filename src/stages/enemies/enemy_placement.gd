@@ -2,7 +2,7 @@ class_name EnemyPlacement
 extends RefCounted
 ## One enemy of a stage, from gamedata/stages/enemies/.
 
-const KINDS: PackedStringArray = ["worker", "watcher", "turret"]
+const KINDS: PackedStringArray = ["worker", "watcher", "turret", "ripper", "blaster", "mortar", "warden", "dynamo", "spinner"]
 ## A turret stands on a stand at the back of the ground, is fixed to a wall that faces left, or is fixed
 ## flat against the ceiling.
 const MOUNTS: PackedStringArray = ["ground", "wall", "ceiling"]
@@ -39,6 +39,19 @@ func spawn(parent: Node3D, target: Player, roof_rise := 0.0) -> Enemy:
 		"watcher":
 			enemy = Watcher.new()
 			at.y += ConfigService.watcher.hover_height
+		"ripper":
+			enemy = Ripper.new()
+		"blaster":
+			enemy = Blaster.new()
+		"mortar":
+			enemy = Mortar.new()
+		"warden":
+			enemy = Warden.new()
+		"dynamo":
+			enemy = Dynamo.new()
+		"spinner":
+			enemy = Spinner.new()
+			at.y += ConfigService.spinner.hover_height
 		"turret":
 			enemy = Turret.new()
 			var width := ConfigService.turret.post_width

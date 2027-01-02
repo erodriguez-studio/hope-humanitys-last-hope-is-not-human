@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,72,datacenter,outdoor,bulkhead,none,424e64,2e3a4c,30b0d0,90e0ff,647690,0.7,none,FENCED ACCESS
+b,72,142,datacenter,indoor,racks,racks,2c3848,303c4e,30d0b0,80e8ff,586e84,0.2,motes,SERVER CORRIDORS
+c,142,214,datacenter,outdoor,bulkhead,none,465064,323e52,30b0d0,a0e0ff,667892,0.7,mist,COOLING ROOFTOP
+d,214,284,datacenter,indoor,racks,panels,36384e,3a3c56,8060e0,b0a0ff,605e82,0.2,motes,DEEP ARCHIVE
+e,284,366,datacenter,outdoor,bulkhead,none,3e4a60,2c384a,30b0d0,90d8ff,627490,0.7,motes,UPLINK FIELD

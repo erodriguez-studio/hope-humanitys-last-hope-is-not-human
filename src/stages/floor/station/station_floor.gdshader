@@ -79,7 +79,8 @@ void fragment() {
 			color *= 1.0 - smoothstep(0.58, 0.9, noise(vec2(p.x * 3.0, p.y * 0.3))) * 0.28;
 		}
 		color *= p.y < 0.2 ? 1.0 : depth_shade(p.y);
+		color = cliff(p, color);
 	}
-	ALBEDO = color;
+	ALBEDO = finished(color, 0.7);
 	ROUGHNESS = 0.5;
 }

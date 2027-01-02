@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,74,core,outdoor,core,none,524272,5a4c78,c080ff,d8b0ff,7c6aa4,0.8,motes,ABYSS GALLERY
+b,74,146,core,indoor,core,panels,4e4064,4a3c66,c080ff,e0c0ff,746498,0.3,motes,ANTECHAMBER
+c,146,218,core,outdoor,core,none,504474,58487c,a090ff,d0b8ff,7a6ca8,0.8,motes,CORE RINGS
+d,218,290,core,indoor,core,metal,463a5c,4c3860,ff70c0,ffb0e0,786088,0.25,motes,FINAL ASCENT
+e,290,379,core,outdoor,core,none,564678,5e4e80,d890ff,e8c8ff,8270ac,0.85,motes,CORE CHAMBER

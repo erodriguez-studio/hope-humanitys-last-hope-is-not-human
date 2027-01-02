@@ -1,5 +1,5 @@
 key,value
-health,4.0
+health,5.0
 contact_damage,1.0
 detection_range,12.0
 hurt_time,0.2
@@ -13,7 +13,7 @@ burst_count,3.0
 burst_interval,0.14
 attack_recover,0.35
 shot_speed,9.0
-shot_damage,1.0
+shot_damage,2.0
 shot_radius,0.14
 muzzle_gap,0.09
 post_width,0.85

@@ -1,0 +1,9 @@
+# Slowed
+
+What happens when a web catches H.O.P.E (`Player.slow`): she runs at a share of her speed for a moment, her legs at the same share of their cadence. She cannot jump meanwhile, neither off the floor nor off a wall, and a press made then is lost; her dash stays whole. The attack gives the share and the seconds from its own CSV; being caught again starts the time over.
+
+The ball bursts into sticky silk that stays tangled on her, from her waist to her boots (`web/`): pale threads, thick and fine, wound askew round her legs and from one to the other, torn film between them that hangs slack as her feet pass and stretches taut as she strides, and loose ends that wave. None of them closes into a ring, which would read as a shackle, and nothing of it is metal. A faint pulse of RELAY's light runs through a few. More threads stick her boots to the floor: they come out when a foot is down, pull taut as it leaves and snap, to stick again at its next step; off the floor there are none.
+
+It winds shut on her, and just before the end its threads snap one by one, which tells she is about to be free; the last shreds drop as she is. Cut short, by a grab, a respawn or a victory, it is gone at once. Its colors are `relay_silk` and `relay_energy` in `gamedata/enemies/shared/palette.csv`.
+
+Code: `src/player/hit/slowed/`: `slowed.gd` is the time and the speed. In `web/`, `web_hold.gd` is the web over time, `web_weave.gd` where each thread goes, `web_bones.gd` the bones that tie it to her joints and to the floor and `web_footing.gd` the threads to the floor. The silk itself is in `src/shared/rendering/silk/`: `silk_spinner.gd` spins threads and film into one mesh and `silk_paint.gd` dresses it in `silk.gdshader`, its outline `silk_ink.gdshader` and `film.gdshader`, which share how it hangs and snaps in `silk.gdshaderinc`. Used by the web of [RELAY](../../bosses/relay.md).

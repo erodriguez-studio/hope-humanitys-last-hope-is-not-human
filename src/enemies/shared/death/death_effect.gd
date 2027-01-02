@@ -43,11 +43,6 @@ func boom() -> void:
 	player.play()
 
 
-## A live enemy's smoke has a different motion and material from an explosion.
-func wounded(amount: int, size: float, color: Color) -> SmokePlume:
-	return SmokePlume.create(self, amount, size, color)
-
-
 ## Flash, fireball, flying scraps of `scrap` and smoke.
 func explode(at: Vector3, size: float, scrap: Material) -> void:
 	_flash(at, size)

@@ -41,6 +41,6 @@ void fragment() {
 		color *= 1.0 - smoothstep(0.55, 0.9, noise(vec2(p.x * 3.0, p.y * 0.25))) * 0.35;
 		color = p.y < 0.14 ? surface_color * 1.1 : color * depth_shade(p.y);
 	}
-	ALBEDO = color;
+	ALBEDO = finished(color, 0.8);
 	ROUGHNESS = roughness;
 }

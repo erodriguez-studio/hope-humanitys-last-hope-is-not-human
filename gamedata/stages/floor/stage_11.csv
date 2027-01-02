@@ -1,0 +1,6 @@
+id,from_x,kind,surface,face,accent,depth
+a,-100,tech,564880,282044,c080ff,6
+b,74,tile,524470,281e3a,c080ff,6
+c,146,metal,564a80,2a2244,a090ff,6
+d,218,tech,4c3c64,241a30,ff70c0,6
+e,290,station,5c4c80,2c2242,d890ff,6

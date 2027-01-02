@@ -5,6 +5,7 @@ extends RefCounted
 const NUMBERS: PackedStringArray = [
 	"run_speed", "jump_height", "time_to_apex", "fall_gravity_scale", "max_fall_speed", "dash_speed",
 	"dash_duration", "wall_slide_speed", "wall_jump_push", "wall_jump_lock", "coyote_time", "jump_buffer",
+	"dash_height",
 ]
 
 var run_speed: float
@@ -19,10 +20,12 @@ var wall_jump_push: float
 var wall_jump_lock: float
 var coyote_time: float
 var jump_buffer: float
+## Her height to shots and beams while dashing.
+var dash_height: float
 
 
 static func schema() -> Array[ColumnSpec]:
-	var columns: Array[ColumnSpec] = [ColumnSpec.id("id")]
+	var columns: Array[ColumnSpec] = []
 	for column in NUMBERS:
 		columns.append(ColumnSpec.number(column, 0.01))
 	return columns

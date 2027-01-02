@@ -3,14 +3,17 @@ extends RefCounted
 
 const Bolt := preload("res://src/player/weapon/effects/bolt/bolt.gd")
 const Impact := preload("res://src/player/weapon/effects/impact/impact.gd")
+const Lethal := preload("res://src/player/weapon/effects/lethal/lethal_shot.gd")
 
 
 static func bolt(parent: Node3D, shot: ShotDefinition, direction: float) -> void:
-	Bolt.build(parent, shot, direction)
+	Bolt.build(parent, Lethal.look(shot), direction)
+	Lethal.surround(parent, shot, direction)
 
 
 ## At the muzzle, the discharge of a launch; with `impact`, the shot breaking against a wall.
 static func burst(parent: Node3D, at: Vector3, shot: ShotDefinition, direction: float, impact: bool) -> void:
+	shot = Lethal.look(shot)
 	if impact:
 		# Just off the face it struck, so the wall does not swallow half of it.
 		Impact.spawn(parent, at + Vector3(direction * 0.06, 0, 0.35), shot, signf(direction))
@@ -28,7 +31,7 @@ static func burst(parent: Node3D, at: Vector3, shot: ShotDefinition, direction: 
 
 ## The blast of a shot landing on an enemy, drawn in front of its model.
 static func hit(parent: Node3D, at: Vector3, shot: ShotDefinition) -> void:
-	Impact.spawn(parent, at + Vector3.BACK * 0.7, shot, 0.0)
+	Impact.spawn(parent, at + Vector3.BACK * 0.7, Lethal.look(shot), 0.0)
 
 
 static func _material(shader: Shader, shot: ShotDefinition) -> ShaderMaterial:

@@ -2,7 +2,7 @@ class_name Floor
 ## The visible ground of a solid block, styled by zone: a textured body as deep as the ground behind
 ## the route, flat, with nothing sticking out. No collision.
 
-const KINDS: Array[String] = ["yard", "street", "metro", "sewers", "station"]
+const KINDS: Array[String] = ["yard", "street", "metro", "sewers", "station", "metal", "tile", "tech"]
 ## Half depth of the play blocks, and where the ground behind them ends.
 const FRONT := 1.5
 const BACK := -4.5
@@ -37,7 +37,7 @@ static func build(parent: Node3D, block: Rect2, zone: FloorDefinition, road_end 
 	parent.add_child(root)
 	var width := block.size.x
 	var deep := block.size.y if block.size.y < LEDGE else maxf(block.size.y, zone.depth)
-	var material := _material(zone, block.position.y)
+	var material := zone_material(zone, block.position.y)
 	if road_end != Vector3.ZERO:
 		material.set_shader_parameter("road_end", road_end)
 	if road_start != Vector3.ZERO:
@@ -47,7 +47,7 @@ static func build(parent: Node3D, block: Rect2, zone: FloorDefinition, road_end 
 		back = TRACK_EDGE
 		var rise := block.position.y - track_y
 		Shapes.box(root, Vector3(width, LEDGE, TRACK_EDGE - BACK), Vector3(width / 2.0, -rise - LEDGE / 2.0, (TRACK_EDGE + BACK) / 2.0),
-				_material(zone, track_y))
+				zone_material(zone, track_y))
 	var under := 0.0
 	if road_end != Vector3.ZERO and crumbles:
 		under = CRUMBLED
@@ -87,14 +87,14 @@ static func slope(parent: Node3D, shape: Rect2, zone: FloorDefinition) -> void:
 	body.add_child(collision)
 	var outline := PackedVector2Array([Vector2(0, 0), Vector2(run, -drop), Vector2(0, -drop)])
 	var builder := MeshBuilder.new()
-	builder.plate(_material(zone, shape.position.y), outline, FRONT - BACK, MeshBuilder.place(0, 0, (FRONT + BACK) / 2.0), 0.0)
+	builder.plate(zone_material(zone, shape.position.y), outline, FRONT - BACK, MeshBuilder.place(0, 0, (FRONT + BACK) / 2.0), 0.0)
 	builder.build(body)
 
 
 ## Ground that goes downhill, solid down to `bottom`. `shape` is the X and Y of its upper end, then of
 ## its lower one.
 static func ramp(parent: Node3D, shape: Vector4, bottom: float, zone: FloorDefinition, road_end := Vector3.ZERO) -> void:
-	var material := _material(zone, shape.y)
+	var material := zone_material(zone, shape.y)
 	if road_end != Vector3.ZERO:
 		material.set_shader_parameter("road_end", road_end)
 	material.set_shader_parameter("slope", (shape.y - shape.w) / (shape.z - shape.x))
@@ -117,11 +117,43 @@ static func ramp(parent: Node3D, shape: Vector4, bottom: float, zone: FloorDefin
 	builder.build(body)
 
 
-static func _material(zone: FloorDefinition, top_y: float) -> ShaderMaterial:
+## A solid rise of the ground over `base`: a ramp of `run` up, a level stretch and a ramp down.
+static func mound(parent: Node3D, from: float, to: float, base: float, height: float, run: float, zone: FloorDefinition) -> void:
+	var top := base + height
+	var up := zone_material(zone, base)
+	up.set_shader_parameter("slope", -height / run)
+	up.set_shader_parameter("slope_from_x", from)
+	var down := zone_material(zone, top)
+	down.set_shader_parameter("slope", height / run)
+	down.set_shader_parameter("slope_from_x", to - run)
+	_solid(parent, PackedVector2Array([Vector2(from, base), Vector2(from + run, top), Vector2(from + run, base)]), up)
+	_solid(parent, PackedVector2Array([Vector2(from + run, base), Vector2(from + run, top), Vector2(to - run, top), Vector2(to - run, base)]), zone_material(zone, top))
+	_solid(parent, PackedVector2Array([Vector2(to - run, base), Vector2(to - run, top), Vector2(to, base)]), down)
+
+
+## A convex body with its ground drawn on it; `outline` is in world X and Y.
+static func _solid(parent: Node3D, outline: PackedVector2Array, material: Material) -> void:
+	var body := StaticBody3D.new()
+	parent.add_child(body)
+	var points := PackedVector3Array()
+	for point in outline:
+		points.append_array([Vector3(point.x, point.y, -FRONT), Vector3(point.x, point.y, FRONT)])
+	var convex := ConvexPolygonShape3D.new()
+	convex.points = points
+	var collision := CollisionShape3D.new()
+	collision.shape = convex
+	body.add_child(collision)
+	var builder := MeshBuilder.new()
+	builder.plate(material, outline, FRONT - BACK, MeshBuilder.place(0, 0, (FRONT + BACK) / 2.0), 0.0)
+	builder.build(body)
+
+
+static func zone_material(zone: FloorDefinition, top_y: float) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = load("res://src/stages/floor/%s/%s_floor.gdshader" % [zone.kind, zone.kind])
 	material.set_shader_parameter("surface_color", zone.surface)
 	material.set_shader_parameter("face_color", zone.face)
 	material.set_shader_parameter("accent_color", zone.accent)
 	material.set_shader_parameter("top_y", top_y)
+	material.set_shader_parameter("cliffs", 1.0 if zone.cliffs else 0.0)
 	return material

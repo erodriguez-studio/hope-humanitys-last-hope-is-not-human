@@ -11,6 +11,7 @@ const LINE_REACH := RADIUS * 0.65
 
 ## Furthest the ball trembles from its place once fully charged.
 const SHAKE := 0.012
+const CORE := preload("res://src/player/weapon/effects/orb.gdshader")
 
 var _sparks := MultiMeshInstance3D.new()
 var _spark_material := StandardMaterial3D.new()
@@ -39,9 +40,14 @@ func _ready() -> void:
 	for index in SPARKS:
 		var tilt := Vector3(random.randf_range(-PI, PI), random.randf_range(-PI, PI), random.randf_range(-PI, PI))
 		_orbits.append(Basis.from_euler(tilt))
-	_core_material.shader = preload("res://src/player/weapon/effects/orb.gdshader")
+	_core_material.shader = CORE
 	_core = Shapes.sphere(self, RADIUS, Vector3.ZERO, _core_material)
 	_core.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func set_core(shader: Shader) -> void:
+	if _core_material.shader != shader:
+		_core_material.shader = shader
 
 
 ## `grown` goes from 0 when the charge starts to 1 when it is full.

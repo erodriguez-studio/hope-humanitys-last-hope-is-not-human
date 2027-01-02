@@ -9,27 +9,27 @@ var _warning: Material
 
 
 func _init(finish: Dictionary) -> void:
-	var edge := CelMaterials.outline(ConfigService.enemy_palette["ink"])
-	_frame = _paint("frame", finish, edge)
-	_armor = _paint("armor", finish, edge)
-	_steel = _paint("steel", finish, edge)
-	_rubber = _paint("rubber", finish, edge, false)
-	_warning = _paint("warning", finish, edge, false)
+	_frame = _paint("frame", "frame", finish)
+	_armor = _paint("armor", "paint", finish)
+	_steel = _paint("steel", "steel", finish)
+	_rubber = _paint("rubber", "rubber", finish)
+	_warning = _paint("warning", "paint", finish)
 	_foot()
 	_deck()
 	_legs()
 	_crossbar()
 
 
-func _paint(key: String, finish: Dictionary, edge: Material, metal := true) -> ShaderMaterial:
-	var colors := ConfigService.enemy_palette
-	if not Color.html_is_valid(finish[key]):
+## The turret's material of `material_kind`, in the color the stand's data gives `key`.
+func _paint(key: String, material_kind: String, finish: Dictionary) -> ShaderMaterial:
+	var color: Color = ConfigService.enemy_palette["turret_frame"]
+	if Color.html_is_valid(finish[key]):
+		color = Color.html(finish[key])
+	else:
 		ConfigService.errors.append("Invalid turret stand finish for %s." % key)
-		return CelMaterials.cel(colors["turret_frame"], colors["shadow"], colors["rim"], edge)
-	var paint := CelMaterials.cel(Color.html(finish[key]), colors["shadow"], colors["rim"], edge, finish["wear"])
-	if metal:
-		paint.set_shader_parameter("metallic", finish["metallic"])
-	return paint
+	var result := Finish.make(color, "enemy", material_kind, ConfigService.enemy_palette["eye"])
+	Finish.outline(result)
+	return result
 
 
 func _foot() -> void:

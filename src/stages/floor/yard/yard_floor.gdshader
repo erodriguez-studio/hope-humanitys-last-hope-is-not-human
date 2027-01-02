@@ -70,7 +70,8 @@ void fragment() {
 			}
 		}
 		color *= p.y < 0.2 ? 1.0 : depth_shade(p.y);
+		color = cliff(p, color);
 	}
-	ALBEDO = color;
+	ALBEDO = finished(color, 1.0);
 	ROUGHNESS = 0.9;
 }

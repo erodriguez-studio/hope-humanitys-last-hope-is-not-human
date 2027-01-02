@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,76,network,outdoor,machine,none,34345a,3c3c60,9060ff,b090ff,605c92,0.7,motes,DESCENT SHAFT
+b,76,148,network,indoor,racks,racks,28263e,34325a,b060ff,c0a0ff,5c5888,0.25,motes,SERVER GALLERIES
+c,148,228,network,outdoor,machine,none,32365a,3a3e62,7080ff,a0a8ff,5c6090,0.7,motes,CONDUIT BRIDGE
+d,228,300,network,indoor,machine,metal,304054,344a5c,40c0e0,90e0ff,546888,0.25,mist,COOLING SYSTEM
+e,300,386,network,outdoor,racks,none,38325c,40385e,b060ff,c8a0ff,665c94,0.75,motes,ENERGY PLAZA

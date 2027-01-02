@@ -30,7 +30,7 @@ static func pose(worker: WorkerVisual) -> void:
 			punch = 1.0 - smoothstep(0.35, 1.0, (t - values.attack_windup) / values.attack_recover)
 	var hit := worker.flinch()
 
-	worker.rotation.y = worker.facing * TURN
+	worker.rotation.y = worker.heading * TURN
 	worker.body.position = Vector3(0, 0, -hit * 0.1)
 	rig.hips.position.y = HopeRig.HIPS_HEIGHT - 0.07 - absf(swing) * 0.03 - punch * 0.05
 	rig.spine.rotation = Vector3(STOOP + breath + punch * 0.2 - cock * 0.1 - hit * 0.55, punch * 0.5 - cock * 0.4, 0)
@@ -44,8 +44,9 @@ static func pose(worker: WorkerVisual) -> void:
 		rig.ankles[index].rotation.x = -thigh.rotation.x - rig.knees[index].rotation.x
 		rig.shoulders[index].rotation = Vector3(-0.35 - swing * side * 0.3 + breath, 0, side * (0.12 + hit * 0.5))
 		rig.elbows[index].rotation.x = -0.55 - breath
-	rig.shoulders[0].rotation.x += cock * 1.15 - punch * 1.35
-	rig.elbows[0].rotation.x += -cock * 1.4 + punch * 0.5
+	# Cocked with the forearm level, then thrown a little above it: the stoop would sink the fist to the belly.
+	rig.shoulders[0].rotation.x += cock * 1.15 - punch * 1.75
+	rig.elbows[0].rotation.x += -cock * 1.85 + punch * 0.5
 	# The other arm reaches out while winding up and is pulled back as the punch lands.
 	rig.shoulders[1].rotation.x += -cock * 0.6 + punch * 0.9
 	rig.elbows[1].rotation.x -= cock * 0.4 + punch * 1.1

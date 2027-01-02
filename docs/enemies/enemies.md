@@ -1,32 +1,22 @@
 # Enemies
 
-Corrupted machines, reusable in any stage. Each one has its own folder in `src/enemies/`, `gamedata/enemies/` and here. They share a metallic look, red details and a single red eye, against Hope's sand and blue lights. The Worker is metallic brown, the Watcher metallic purple and the Turret steel blue.
+Corrupted machines with red details and a red eye (fuchsia on the Ripper and the Blaster, which share a slim android frame), reusable in any stage. No two should share both their pressure and Hope's answer. How they are built is in [Enemy internals](shared/technical.md).
 
-| Enemy | Role |
-| --- | --- |
-| [Worker](worker.md) | Melee android |
-| [Watcher](watcher.md) | Flying shooter |
-| [Turret](turret.md) | Stationary shooter on any surface |
-| [LANDCRUSHER](landcrusher.md) | Boss of Stage 00 |
+## Enemies
 
-Behavior is in `src/enemies/shared/behavior/` and each enemy's folder. Hope's shots damage them and their attacks and touch damage Hope. Stages place them in `gamedata/stages/enemies/`. A turret stands, at the back of the road, on a steel stand (`post_width` wide, `post_height` tall) or is fixed straight to a wall that puts its head at the height of Hope's shots, or is fixed flat against a ceiling, tilted with its slope (the `mount` column: `ground`, `wall` or `ceiling`; for `ceiling`, `y` is the roof height), and is scaled by `size`; a Watcher has to be shot from a jump.
+| Enemy | Position | Movement | Range | Pressure | Hope's answer |
+| --- | --- | --- | --- | --- | --- |
+| [Worker](worker.md) | Ground | Slow chase | Short | Blocks the way | Keep away and shoot |
+| [Watcher](watcher.md) | Air | Patrol | Long | Punishes standing still | Jump and shoot |
+| [Turret](turret.md) | Ground, wall, ceiling | Fixed | Long | Holds an area | Read the rhythm |
+| [Ripper](ripper.md) | Ground | Fast chase | Short, medium | Invades Hope's space | Jump over and strike back |
+| [Blaster](blaster.md) | Ground | Keeps its distance | Long | Forces Hope to advance | Jump the shot and close in |
+| [Mortar](mortar.md) | Ground | Very slow | Long, arc | Denies the ground Hope stands on | Keep moving and get under the arc |
+| [Warden](warden.md) | Ground | Slow advance | Short, long | Shoots from afar, burns up close | Charge the shot, jump the burst, keep clear of the flame |
+| [Dynamo](dynamo.md) | Air, low | Slow drift | Long | A lingering ball closes off space | Time the path past the ball and strike |
+| [Spinner](spinner.md) | Air, low | Dashes | Medium | Cuts through Hope's line | Jump the pass and shoot it while it rests |
 
-To check combat:
-
-    /Applications/Godot.app/Contents/MacOS/Godot --headless --path . res://tests/enemies/behavior.tscn
-
-| Folder | What it holds |
-| --- | --- |
-| `src/enemies/shared/` | Common values (`EnemyDefinition`), materials (`EnemyPalette`) and, in `death/`, the smoke and explosion (`DeathEffect`) |
-| `gamedata/enemies/shared/palette.csv` | Colors of every enemy; `<kind>_<id>` rows override one |
-
-Each enemy has one `key,value` CSV. Every one has `health`, `contact_damage`, `detection_range`, `hurt_time`, `death_time` (how long it takes to go down) and `smoke_time` (how long the smoke lingers before it is removed). Distances are world units, times are seconds, and damage and health use the same scale as Hope's shots (a normal shot does 1).
-
-An enemy that explodes (Watcher, Turret) also plays the shared blast, `src/enemies/shared/audio/explosion.wav` (generated on ElevenLabs; volume in `gamedata/enemies/shared/audio.csv`).
-
-Their volumes follow Hope's: what a sound is heard at is its file (-20 LUFS) plus `volume_db`. Hope's shot, dash and steps play near -31; enemy attacks and warnings are set to -30, their deaths to -28 and their movement to between -32 and -36.
-
-A damaged enemy crackles with thin electric arcs (`DamageSigns`, in `src/shared/damage/`; Hope shows the same) from 50 % of its health; from 25 % the arcs are more frequent and smoke (`SmokePlume`) rises from its body, sized to it (`gamedata/shared/damage/damage_smoke.csv`).
+Bosses are apart: see [Bosses](../bosses/bosses.md).
 
 ## Animation
 
@@ -39,6 +29,8 @@ To watch them move:
 To check the values and review the models:
 
     /Applications/Godot.app/Contents/MacOS/Godot --path . res://tests/enemies/sheet.tscn -- <folder>
+
+Their painted metal, steel and rubber are the shared [finish](shared/technical.md#finish): lit, weathered and outlined.
 
 The eye uses `src/enemies/shared/lens.gdshader`. It follows the attack and damage brightness set by the animator. Fine reflections fade at gameplay distance.
 

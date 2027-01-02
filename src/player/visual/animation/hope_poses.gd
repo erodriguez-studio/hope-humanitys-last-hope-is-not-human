@@ -72,18 +72,20 @@ static func air(vertical_speed: float) -> HopePose:
 	return fall.blend(rise, clampf((vertical_speed + 3.0) / 6.0, 0.0, 1.0))
 
 
-## Low lunge with the arms swept back.
-static func dash(time: float, definition: AnimationDefinition) -> HopePose:
+## Low lunge with the arms swept back. `air`, 0 to 1, trails the front foot behind her too.
+static func dash(time: float, definition: AnimationDefinition, air: float) -> HopePose:
 	var pose := HopePose.new()
-	pose.hips = Vector3(0, 0.83 + sin(time * 45.0) * 0.004, -0.02)
+	pose.hips = Vector3(0, definition.dash_hips + sin(time * 45.0) * 0.004, -0.02)
 	pose.hips_turn = Vector3(0.12, 0, 0)
 	pose.spine = Vector3(definition.dash_lean * 0.55, 0, 0)
 	pose.chest = Vector3(definition.dash_lean * 0.4, -0.25, 0)
 	pose.head = Vector3(-definition.dash_lean * 0.85, 0.1, 0)
 	pose.arms = [Vector3(0.75, 0, -0.3), Vector3(1.0, 0, 0.35)]
 	pose.elbows = Vector2(0.4, 0.3)
-	pose.feet = [Vector3(-0.15, 0.17, 0.46), Vector3(0.15, 0.42, -0.76)]
+	pose.feet = [Vector3(-0.15, 0.17, 0.2), Vector3(0.15, 0.42, -0.76)]
 	pose.soles = Vector2(-0.1, 1.2)
+	pose.feet[0] = pose.feet[0].lerp(Vector3(-0.15, 0.34, -0.3), air)
+	pose.soles.x = lerpf(pose.soles.x, 0.5, air)
 	pose.turnout = 0.08
 	return pose
 

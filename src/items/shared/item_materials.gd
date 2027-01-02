@@ -1,15 +1,11 @@
 class_name ItemMaterials
-## Richer materials for items: shadows lean to a cooler, deeper hue and lights to a warmer one.
+## The materials of items: their lit casing and the glass over their energy.
 
 
-static func metal(color: Color, bounce: Color, outline: Material) -> ShaderMaterial:
-	var result := ShaderMaterial.new()
-	result.shader = preload("res://src/items/shared/item_metal.gdshader")
-	result.set_shader_parameter("deep", shift(color, 0.07, 1.25, 0.35))
-	result.set_shader_parameter("base", shift(color, 0.0, 1.3, 0.92))
-	result.set_shader_parameter("bright", shift(color, -0.03, 0.85, 1.35))
-	result.set_shader_parameter("bounce", bounce)
-	result.next_pass = outline
+## Casing of `color`, with `energy` wrapping its silhouette.
+static func metal(color: Color, energy: Color, material_kind: String = "paint") -> ShaderMaterial:
+	var result := Finish.make(shift(color, 0.0, 1.3, 0.92), "item", material_kind, energy)
+	result.set_shader_parameter("edge_light", energy)
 	return result
 
 

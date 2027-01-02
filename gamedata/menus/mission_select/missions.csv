@@ -1,0 +1,9 @@
+id,code,name,phase,objective,art_path,color,scene,map_x,map_y
+stage_01,STAGE 01,Communication Tower,Survival,"Restore communications and reconnect the isolated shelters.",res://scenes/stages/stage_01/backgrounds/relay.png,#ffbf70,res://scenes/stages/stage_01/stage_01.tscn,0.14,0.30
+stage_02,STAGE 02,Power Station,Survival,"Restore the electrical supply to shelters and infrastructure.",res://scenes/stages/stage_02/backgrounds/generators.png,#ffbf70,res://scenes/stages/stage_02/stage_02.tscn,0.33,0.20
+stage_03,STAGE 03,Supply Center,Survival,"Recover the distribution of food, water and medicine.",res://scenes/stages/stage_03/backgrounds/depot.png,#ffbf70,res://scenes/stages/stage_03/stage_03.tscn,0.22,0.68
+stage_04,STAGE 04,Transportation Hub,Resistance,"Reopen the routes between recovered territories.",res://scenes/stages/stage_04/backgrounds/viaduct.png,#ff6a5a,res://scenes/stages/stage_04/stage_04.tscn,0.43,0.52
+stage_05,STAGE 05,Android Factory,Resistance,"Stop the production of androids that could be infected.",res://scenes/stages/stage_05/backgrounds/foundry.png,#ff6a5a,res://scenes/stages/stage_05/stage_05.tscn,0.60,0.26
+stage_06,STAGE 06,Military Base,Resistance,"Recover the human-piloted combat mechs.",res://scenes/stages/stage_06/backgrounds/hangars.png,#ff6a5a,res://scenes/stages/stage_06/stage_06.tscn,0.84,0.34
+stage_07,STAGE 07,Data Center,Restoration,"Preserve the records of human civilization.",res://scenes/stages/stage_07/backgrounds/archive.png,#75e6ff,res://scenes/stages/stage_07/stage_07.tscn,0.66,0.70
+stage_08,STAGE 08,Research Center,Restoration,"Find out why H.O.P.E resists the virus.",res://scenes/stages/stage_08/backgrounds/laboratory.png,#75e6ff,res://scenes/stages/stage_08/stage_08.tscn,0.87,0.74

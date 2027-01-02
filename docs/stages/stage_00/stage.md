@@ -1,6 +1,24 @@
 # Stage 00: Dead Signal (ruined city)
 
-Blocks and camera limits are listed in `scenes/stages/stage_00/stage_00.gd`, checkpoints in `gamedata/stages/checkpoints/stage_00.csv`. The story is in [the narrative](narrative.md).
+Blocks and camera limits are listed in `scenes/stages/stage_00/stage_00.gd`, checkpoints in `gamedata/stages/checkpoints/stage_00.csv`.
+
+## Story
+
+The introduction and tutorial (Fallen City). Months after the fall of humanity, a communications station in an abandoned city begins to broadcast a mysterious encrypted signal.
+
+Hope is deployed to the surface to investigate where it comes from and recover the station's data.
+
+Hope finds a completely devastated city. Corrupted androids patrol the streets, while industrial machines keep carrying out their functions erratically.
+
+On the way, Hope runs into **LANDCRUSHER**, an old construction and demolition unit. Corrupted by the virus, it identifies Hope as an obstacle to be eliminated.
+
+After neutralizing the unit, Hope reaches the communications station and recovers its records.
+
+The data reveals that the transmission is part of a communication network between machines, still operating in different facilities around the world.
+
+The next mission is to investigate those facilities and discover the true purpose of the network.
+
+## Layout
 
 A mostly linear route to the right, about 24 screens (one screen is about 14.6 units wide at 16:9).
 
@@ -19,16 +37,23 @@ Falling returns Hope to the last checkpoint. Seventeen enemies (Workers, Watcher
 
 ## Boss
 
-The way out of the sewers is a metal gate: a pylon behind the route, a winch header that meets the roof and a blast door that drops. Once Hope is past it, it shuts behind her, the WARNING banner identifies the incoming unit between moving hazard stripes. It opens and retracts over `warning_time` alongside the alarm (`src/stages/boss/audio/warning.wav`, level `warning_volume_db`), LANDCRUSHER drops in and its health bar fills in the top right corner; the camera then pulls back and holds on the arena, which a tall barred fence with braced pylons and the station's name plate closes behind, with the relay building and its giant satellite dish showing through (`src/stages/boss/`, `gamedata/stages/boss/stage_00.csv`). Then it [fights](../../enemies/landcrusher.md): destroying it wins the stage, and dying opens the gate and restarts the encounter. `tests/stages/boss.tscn -- <folder>` saves screenshots of the entrance.
+The way out of the sewers is a metal gate: a pylon behind the route, a winch header that meets the roof and a blast door that drops. Once Hope is past it, it shuts behind her, the WARNING banner opens across the screen: hazard rails run in from both sides, WARNING slams down letter by letter between two hazard triangles and the incoming unit is named on a plate under it, with red at the edges of the screen. It opens and retracts over `warning_time` and pulses with the hits of the alarm (`src/bosses/shared/encounter/audio/warning.wav`, level `warning_volume_db`), then LANDCRUSHER drops in and its health bar fills in the top right corner; the camera then pulls back and holds on the arena, which a tall barred fence with braced pylons and the station's name plate closes behind, with the relay building and its giant satellite dish showing through (`src/bosses/shared/encounter/`, `gamedata/bosses/shared/encounter/stage_00.csv`). Then it [fights](../../bosses/landcrusher.md): destroying it wins the stage, and dying opens the gate and restarts the encounter. `tests/bosses/encounter/boss.tscn -- <folder>` saves screenshots of the entrance.
 
-Each zone has its own backdrop, cutting over the previous one with a hard edge, with no fade: city (A, B, and behind the metro entrance), night street (D) and city again (F). The metro (C) and the sewers (E) have no painted backdrop: a wall of their own (`src/stages/wall/`, `gamedata/stages/wall/stage_00.csv`) closes it behind the platform up to the ceiling, or, where `top` is set, up to the street over an entrance shaft (the metro's and the sewers'), with a guard rail along it. Every change of backdrop starts flush with something solid: the roof of an underground zone (the collapsed building over the metro, a block over the sewers) or the `mass_*` pieces in the decoration CSV (`src/stages/decoration/divider/`, finished by `src/stages/ceiling/`), which also close the shafts under the street so no sky shows below ground. The sewers are left up a ramp (`ROAD_UP`) that comes out through the boss's gate. The entrances are the exception: the road goes down towards the sewers (`ROAD_DOWN`), left broken, since before it the road turns to the back and passes behind the ruined building, as before the metro (`SEWER_TURN`), both streets end in a slightly slanted drop (`SLOPES` in the stage script) with the city behind it, and the sewers are entered past a deep brick pier that carries the springing of an arch, with a drain pipe and a grate stuck open behind the route (`src/stages/decoration/sewers/`). Before the metro the road turns left, to the back, and leaves over a raised stretch that turns right and passes behind the ruined building (`src/stages/decoration/street/branch_road/`); the ground ahead of the turn is broken off along the curve, a step down into rubble. Out of the metro the road comes in the same way, from the back and onto the route. At the metro, past the gap, the ledge has the warehouse's floor and ends at the collapsed building: its end wall, turned across the road toward Hope, holds a wide concrete doorway to the parking garage, the roll-up door jammed askew, under NO ENTRY and red lamps (`src/stages/decoration/parking/`). Snapped slabs hang under the ledge and a barrier blocks the doorway: a way that is visibly closed. Under it, at the foot of the drop, the track ends at a derailed car run into it, in front of the open station wall, one whole car like the others, knocked askew (`src/stages/decoration/metro/track_end/`). New zone connections follow the same rule (`src/stages/backgrounds/`). `gamedata/stages/backgrounds/stage_00.csv` sets where each starts, the depth of that edge and its file in `scenes/stages/stage_00/backgrounds/`:
+## Backdrops and transitions
+
+- Painted backdrops cut from one zone to the next with a hard edge: city (A, B, behind the metro entrance and F) and night street (D). All sections take place at night.
+- The metro and sewers have no painting: their own wall (`src/stages/wall/`, `gamedata/stages/wall/stage_00.csv`) closes them up to the ceiling or, where `top` is set, up to the street over an entrance shaft, with a guard rail.
+- Every change of backdrop starts flush with something solid: an underground roof or the `mass_*` pieces of the decoration CSV (`src/stages/decoration/divider/`), which also close the shafts so no sky shows below ground. New connections follow the same rule.
+- Metro entrance: the road turns left, to the back, and passes behind the ruined building (`decoration/street/branch_road/`), the ground ahead broken off along the curve. The road out comes back the same way.
+- Metro: past the gap, a ledge ends at the collapsed building's parking doorway, visibly closed (`decoration/parking/`); below it the track ends at a derailed car (`decoration/metro/track_end/`).
+- Sewers entrance: the road goes down (`ROAD_DOWN`), both streets ending in a slanted drop (`SLOPES`), past a brick pier carrying the springing of an arch (`decoration/sewers/`). They are left up a ramp (`ROAD_UP`) through the boss gate.
+
+`gamedata/stages/backgrounds/stage_00.csv` sets where each backdrop starts, the depth of its edge and its file in `scenes/stages/stage_00/backgrounds/`:
 
 | Zones | File | Scene |
 | --- | --- | --- |
 | A, B, F | `a_b_city.png` | Moonlit city and relay tower |
 | D | `d_street.png` | Collapsed high-rises and a broken expressway |
-
-The SVG for D remains as a layout reference. All sections take place at night.
 
 To replace a backdrop, add the new image (1914×822) there and change its `file` in the CSV. Keep the focal content in the upper two thirds; the ground covers the rest. 
 
@@ -69,8 +94,16 @@ The background music is `scenes/stages/stage_00/music.ogg`, looping (`src/stages
 
 ## Opening
 
-The abandoned Warehouse 07 stands behind the road, facing the camera (`src/stages/landmarks/warehouse/`, reserved for more story), with the road carrying on past the start, where an unseen wall stops Hope and the camera goes back no further than the warehouse centred; a building stands on each side of it, with crates and drums at its foot. Under the stage name its door rolls up, Hope walks out toward the camera and turns to the route as it shuts behind; then READY blinks and control is given. Enemies wait until then (`src/stages/intro/`, timing in `gamedata/stages/intro/stage_00.csv`).
+The abandoned Warehouse 07 stands behind the road, facing the camera (`src/stages/landmarks/warehouse/`, reserved for more story), with the road carrying on past the start, where an unseen wall stops Hope and the camera goes back no further than the warehouse centred; a building stands on each side of it, with crates and drums at its foot. Under the stage's title card its door rolls up, Hope walks out toward the camera and turns to the route as it shuts behind; then the card gives way to READY, which blinks and folds away as control is given. The card arrives like a transmission: a flat line wakes into a travelling signal, the letters of the name lock in over it, with the stage number above and the place below (read from `gamedata/stages/pause/stage_00.csv`). Enemies wait until then (`src/stages/intro/`, timing in `gamedata/stages/intro/stage_00.csv`).
 
 The backdrops are flat images; everything in front of them is solid: scenery has real depth and stands on ground that continues behind the route. Pieces not yet rebuilt are still shaded per face (`src/shared/rendering/facet.gdshader`).
 
 The way into the metro and out of it is a concrete jamb behind the route under a header that meets the roof (`src/stages/decoration/portal/`), with its sign flat to the camera. Nothing of it stands in front of Hope.
+
+## Checks
+
+    /Applications/Godot.app/Contents/MacOS/Godot --path . res://tests/stages/tour.tscn -- <folder>
+    /Applications/Godot.app/Contents/MacOS/Godot --path . res://tests/bosses/encounter/boss.tscn -- <folder>
+    /Applications/Godot.app/Contents/MacOS/Godot --headless --fixed-fps 60 --path . res://tests/stages/playthrough.tscn
+
+The tour's camera stops are in `gamedata/stages/tour/stage_00.csv`.

@@ -9,7 +9,6 @@ const CONCRETE := Color(0.19, 0.2, 0.27)
 const RUST := Color(0.36, 0.15, 0.1)
 const HAZARD := Color(0.85, 0.58, 0.08)
 const AMBER := Color(1.0, 0.66, 0.25)
-const GREEN := Color(0.6, 0.95, 0.68)
 const RED := Color(1.0, 0.15, 0.2)
 
 

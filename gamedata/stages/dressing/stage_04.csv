@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,67,transit,outdoor,containers,none,586272,44505e,e0a030,ffd090,707e90,0.8,none,STRANDED AVENUE
+b,67,139,transit,indoor,rubble,tile,788090,3c4652,c04838,ffe0a8,747c8a,0.3,dust,CENTRAL STATION
+c,139,211,transit,outdoor,containers,none,566070,485462,e0a030,ffd090,707e90,0.8,none,TRAIN ROOFS
+d,211,283,transit,indoor,rubble,concrete,545a64,3a424a,e0a030,ffb060,646c7a,0.2,mist,SERVICE TUNNEL
+e,283,369,transit,outdoor,rubble,none,5a6270,465260,c04838,ffc880,6e7a8c,0.75,none,BROKEN VIADUCT

@@ -28,6 +28,15 @@ static func glow(color: Color, energy: float) -> ShaderMaterial:
 	return result
 
 
+## The light a projection is made of: bright at its edges and ruled with scan lines.
+static func hologram(color: Color, strength: float = 1.0) -> ShaderMaterial:
+	var result := ShaderMaterial.new()
+	result.shader = preload("res://src/shared/rendering/hologram.gdshader")
+	result.set_shader_parameter("color", color)
+	result.set_shader_parameter("strength", strength)
+	return result
+
+
 ## Soft edged light for beams (`span` is their length) and round glows (`span` 0).
 static func beam(color: Color, core: float, span: float = 0.0) -> ShaderMaterial:
 	var result := ShaderMaterial.new()

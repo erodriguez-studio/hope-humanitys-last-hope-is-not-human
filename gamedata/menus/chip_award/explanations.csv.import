@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://m66los1tlin4"
+
+[deps]
+
+files=["res://gamedata/menus/chip_award/explanations.effect.translation", "res://gamedata/menus/chip_award/explanations.use.translation"]
+
+source_file="res://gamedata/menus/chip_award/explanations.csv"
+dest_files=["res://gamedata/menus/chip_award/explanations.effect.translation", "res://gamedata/menus/chip_award/explanations.use.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

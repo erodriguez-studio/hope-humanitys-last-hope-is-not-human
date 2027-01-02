@@ -1,0 +1,9 @@
+key,value
+range,8.0
+interval,0.9
+power_every,5
+flash_time,0.25
+volume_db,-18.0
+damage_share,0.55
+shot_size,0.6
+teleport_time,0.7

@@ -7,6 +7,9 @@ const PORTRAIT := 88.0
 const SEGMENT := Vector2(8, 20)
 const GAP := 3.0
 const LEAN := 8.0
+## The Hyperbeam's bar: the same slant as the health's, lower.
+const POWER_SEGMENT := Vector2(8, 8)
+const POWER_LEAN := 3.2
 const SEGMENTS := 24  # Fixed bar size; health fills it as a share of the maximum.
 const FRAME := Color("#0b1120")
 # Blue steel and cool edge lighting from the turret palette.
@@ -21,6 +24,8 @@ const EMPTY := Color("#323d50")
 
 ## Health left, 0 to 1.
 var _share := 1.0
+## The Hyperbeam's charge, 0 to 1; below 0 the panel has no bar for it.
+var _power := -1.0
 
 
 func _ready() -> void:
@@ -30,7 +35,12 @@ func _ready() -> void:
 
 
 func set_health(amount: int) -> void:
-	_share = clampf(float(amount) / ConfigService.max_health, 0.0, 1.0)
+	_share = clampf(float(amount) / ChipLoadout.max_health(), 0.0, 1.0)
+	queue_redraw()
+
+
+func set_power(share: float) -> void:
+	_power = share
 	queue_redraw()
 
 
@@ -38,14 +48,18 @@ func _draw() -> void:
 	var left := PORTRAIT + 10.0
 	var width := SEGMENTS * (SEGMENT.x + GAP) - GAP + LEAN
 	var right := left + width
+	# With the Hyperbeam the panel and its recess reach down to hold a second bar.
+	var powered := _power >= 0.0
+	var bottom := 88.0 if powered else 79.0
+	var recess := 83.0 if powered else 72.0
 	# Extend the backing behind the portrait to keep the two halves connected.
-	_draw_metal(_panel(right, 0), _panel(right, 4))
-	draw_polygon(_panel(right, 4), PackedColorArray([
+	_draw_metal(_panel(right, 0, bottom), _panel(right, 4, bottom))
+	draw_polygon(_panel(right, 4, bottom), PackedColorArray([
 		GUNMETAL, Color("#26384e"), FRAME, FRAME, FRAME,
 	]))
-	# Recessed health channel.
-	draw_rect(Rect2(left - 4, 44, width + 7, 28), Color("#060c16"))
-	draw_line(Vector2(left - 4, 72), Vector2(right + 1, 72), GUNMETAL)
+	# Recessed channel of the bars.
+	draw_rect(Rect2(left - 4, 44, width + 7, recess - 44), Color("#060c16"))
+	draw_line(Vector2(left - 4, recess), Vector2(right + 1, recess), GUNMETAL)
 	for x in [left + 4, right - 40]:
 		draw_line(Vector2(x, 12), Vector2(x + 24, 12), Color("#e4f4ff"), 2)
 
@@ -74,14 +88,31 @@ func _draw() -> void:
 		_stripe(at, SEGMENT, LEAN, color if index < lit else EMPTY)
 		if index < lit:
 			_stripe(at + Vector2(6, 0), Vector2(SEGMENT.x, 5), 2, color.lightened(0.48))
+	if powered:
+		_draw_power(left)
 	_draw_portrait()
 
 
-func _panel(right: float, inset: float) -> PackedVector2Array:
+## The Hyperbeam's charge: one slanted bar, as long as the health's, that fills smoothly.
+func _draw_power(left: float) -> void:
+	var color := ChipLoadout.color("hyperbeam")
+	color = color.lightened(0.15) if _power >= 1.0 else color.darkened(0.2)
+	var at := Vector2(left, 72)
+	var length := SEGMENTS * (POWER_SEGMENT.x + GAP) - GAP
+	_stripe(at, Vector2(length, POWER_SEGMENT.y), POWER_LEAN, EMPTY)
+	var filled := length * clampf(_power, 0.0, 1.0)
+	# Too thin a slice cannot be drawn as a polygon.
+	if filled < 0.5:
+		return
+	_stripe(at, Vector2(filled, POWER_SEGMENT.y), POWER_LEAN, color)
+	_stripe(at + Vector2(2.4, 0), Vector2(filled, 2), 0.8, color.lightened(0.48))
+
+
+func _panel(right: float, inset: float, bottom: float) -> PackedVector2Array:
 	return PackedVector2Array([
 		Vector2(60, 9 + inset), Vector2(right + 10 - inset, 9 + inset),
-		Vector2(right + 10 - inset, 62 - inset * 0.25),
-		Vector2(right + 1 - inset * 0.6, 79 - inset), Vector2(60, 79 - inset),
+		Vector2(right + 10 - inset, bottom - 17 - inset * 0.25),
+		Vector2(right + 1 - inset * 0.6, bottom - inset), Vector2(60, bottom - inset),
 	])
 
 

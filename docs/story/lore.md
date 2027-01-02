@@ -18,6 +18,4 @@ The story begins when Hope is deployed to a devastated city, where a strange sig
 
 The first mission: find out where it comes from.
 
-## Campaign
-
-The stages and the open mysteries are in [the campaign](campaign.md), followed by [the final campaign](final_campaign.md).
+Stages and open mysteries: [campaign](campaign.md) and [final campaign](final_campaign.md).

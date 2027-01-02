@@ -1,0 +1,6 @@
+id,zone,name,x,y
+point_0,A · Antenna street,Antenna street,0,0.1
+point_1,B · Communications building,Communications building,80,-1.9
+point_2,C · Near street,Near street,175,0.1
+point_3,D · Tower,Tower,231,0.1
+point_4,E · Antenna base,Antenna base,303,11.1

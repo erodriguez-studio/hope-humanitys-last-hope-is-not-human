@@ -28,11 +28,11 @@ static func pose(watcher: WatcherVisual, delta: float) -> void:
 	var hit := watcher.flinch()
 	var fall := watcher.collapse()
 	var bob := sin(t * TAU * values.bob_frequency) * values.bob_amplitude * (1.0 - fall)
-	var lean := -watcher.facing * 0.25 if state == EnemyVisual.State.MOVE else 0.0
+	var lean := -watcher.heading * 0.25 if state == EnemyVisual.State.MOVE else 0.0
 	var recoil := -watcher.aim.normalized() * (0.07 if firing else 0.0)
 
 	var drop := (values.hover_height - WatcherModel.RADIUS) * fall * fall
-	watcher.body.position = Vector3(recoil.x - watcher.facing * hit * 0.15, bob + recoil.y - drop, 0)
+	watcher.body.position = Vector3(recoil.x - watcher.heading * hit * 0.15, bob + recoil.y - drop, 0)
 	var blend := 1.0 - exp(-TRACK_RATE * delta) if delta > 0.0 else 1.0
 	watcher.yaw = lerp_angle(watcher.yaw, watcher.facing * TURN, blend)
 	watcher.pitch = lerp_angle(watcher.pitch, -asin(clampf(watcher.aim.normalized().y, -1.0, 1.0)), blend)

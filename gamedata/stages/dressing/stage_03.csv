@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,76,depot,outdoor,crates,none,8a7458,6a6456,c8682c,ffe2a8,a09078,1.1,dust,TRUCK DOCK
+b,76,148,depot,indoor,crates,brick,86604a,4c4640,d9a02c,ffe6b0,8a7868,0.35,dust,MAIN WAREHOUSE
+c,148,220,depot,outdoor,containers,none,90785a,72685a,c8682c,ffe2a8,a4947c,1.1,dust,GRAIN SILOS
+d,220,293,depot,indoor,crates,tile,7c8a92,56666e,4aa8c0,c8f0ff,70889a,0.25,mist,COLD STORE
+e,293,392,depot,outdoor,containers,none,847058,686254,c8682c,ffdc98,9c8c74,1.15,dust,LOADING YARD

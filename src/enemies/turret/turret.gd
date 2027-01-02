@@ -28,8 +28,11 @@ func _hitbox_center() -> Vector3:
 
 
 func _think(_delta: float) -> void:
-	var to := _to_target()
+	var to := _hope_chest() - global_position
 	(visual as TurretVisual).tracking = _detects()
+	# From the first round on, the aim holds: the whole burst goes where that one went.
+	if visual.state == EnemyVisual.State.ATTACK and visual.time >= ConfigService.turret.aim_windup:
+		return
 	if _detects():
 		visual.aim = (Vector2(to.x, to.y) - normal * TurretModel.PIVOT * ConfigService.turret.size).normalized()
 		if visual.state != EnemyVisual.State.ATTACK and _cooldown <= 0.0:

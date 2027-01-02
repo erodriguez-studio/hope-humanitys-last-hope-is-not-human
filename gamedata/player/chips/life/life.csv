@@ -1,0 +1,10 @@
+key,value
+regen_share,0.01
+delay,1.0
+magnet_radius,3.5
+magnet_speed,9.0
+pulse_time,1.1
+particles,85
+intensity,0.75
+rise_speed,0.4
+particle_size,0.03

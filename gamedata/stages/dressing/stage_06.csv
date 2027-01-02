@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,85,military,outdoor,sandbags,none,66624e,4a4e44,c8b040,ffd8a8,8a8088,0.95,dust,TRENCH LINE
+b,85,157,military,indoor,crates,concrete,626858,3e443a,c85030,e8f0c8,767e74,0.3,dust,BARRACKS AND ARMORY
+c,157,229,military,outdoor,containers,none,605c60,4a4c52,e0b030,ffd8b0,8a8090,0.95,dust,RUNWAY
+d,229,301,military,indoor,containers,metal,586066,3a4246,e0b030,d8e8ff,707c8a,0.3,dust,MECH HANGAR
+e,301,378,military,outdoor,sandbags,none,66625a,4c5048,c8b040,ffd0a0,8c808c,1.0,dust,RADOME ESPLANADE

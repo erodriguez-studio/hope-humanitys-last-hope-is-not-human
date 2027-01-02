@@ -19,3 +19,12 @@
 - A new pause menu with Hope, the stage and the Upgrade Chips.
 - A new afternoon look for the title screen.
 - Stage 00 is complete.
+- New stages beyond the ruined city, each with its own music.
+- A boss at the end of every stage, each with its own fight.
+- RELAY, the antenna spider: webs that tangle Hope, small spiders, a laser and a charge.
+- CHORUS returns in a final form.
+- Upgrade Chips, won from bosses, with their own screen.
+- A new enemy: Spinner.
+- Enemies, bosses and items with a new worn metal look.
+- Hope reacts to being thrown and caught.
+- A Lab to try chips against any enemy or boss.

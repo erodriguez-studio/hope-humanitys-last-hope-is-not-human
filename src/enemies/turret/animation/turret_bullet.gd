@@ -2,7 +2,6 @@ class_name TurretBullet
 extends Node3D
 ## One round of a burst: a tracer that stretches out of the muzzle.
 
-const LIFETIME := 1.2
 const TRAIL := 0.8
 
 var direction: Vector3
@@ -49,7 +48,7 @@ func _process(delta: float) -> void:
 	var from := global_position
 	_age += delta
 	_place()
-	if _age > LIFETIME or TurretHit.check(self, from) or not ScreenView.shows(self, global_position):
+	if TurretHit.check(self, from) or not ScreenView.shows(self, global_position):
 		queue_free()
 
 

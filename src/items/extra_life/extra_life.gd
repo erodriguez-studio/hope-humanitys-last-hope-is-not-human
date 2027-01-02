@@ -7,6 +7,10 @@ func _create_visual() -> ItemVisual:
 	return ExtraLifeVisual.new()
 
 
+func _wanted(player: Player) -> bool:
+	return player.lives < ConfigService.lives
+
+
 func _apply(player: Player) -> bool:
 	return player.add_life()
 

@@ -13,5 +13,9 @@ func _create_visual() -> ItemVisual:
 	return HealthCapsuleVisual.new(definition)
 
 
+func _wanted(player: Player) -> bool:
+	return player.health < ChipLoadout.max_health()
+
+
 func _apply(player: Player) -> bool:
-	return player.heal(definition.amount(ConfigService.max_health))
+	return player.heal(definition.amount(ChipLoadout.max_health()))

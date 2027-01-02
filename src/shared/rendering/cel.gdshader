@@ -10,6 +10,10 @@ uniform vec4 rim_color : source_color;
 uniform float wear = 0.0;
 // 0 is painted; 1 adds reflections, a sharp glint and a brushed grain.
 uniform float metallic = 0.0;
+// Light thrown from something close, such as Hope's own beam, in the same hard planes. 0 is none.
+uniform vec4 cast_color : source_color = vec4(1.0);
+uniform vec3 cast_at;
+uniform float cast_light = 0.0;
 varying vec3 local_position;
 varying vec3 smooth_normal;
 
@@ -55,6 +59,14 @@ void fragment() {
 		vec3 grain = local_position * vec3(260.0, 14.0, 260.0);
 		float fade = 1.0 - smoothstep(1.0, 2.3, length(fwidth(grain)));
 		color *= 1.0 + (hash(floor(grain)) - 0.5) * 0.16 * fade * metallic;
+	}
+	if (cast_light > 0.0) {
+		vec3 to = (VIEW_MATRIX * vec4(cast_at, 1.0)).xyz - VERTEX;
+		float far = length(to);
+		float toward = dot(mix(n, soft, 0.24), to / max(far, 0.001));
+		float band = toward > 0.45 ? 1.0 : (toward > 0.0 ? 0.5 : 0.0);
+		float amount = cast_light * band * (1.0 - smoothstep(0.25, 1.6, far));
+		color = mix(color, cast_color.rgb, amount * 0.4) + cast_color.rgb * amount * 0.3;
 	}
 	ALBEDO = color;
 }

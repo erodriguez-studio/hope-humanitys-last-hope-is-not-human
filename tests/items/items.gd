@@ -19,13 +19,14 @@ func _ready() -> void:
 	await _touch(spare)
 	_check(is_instance_valid(spare), "a capsule stays while health is full")
 	spare.free()
+	player.lives = 1
 	var lives := player.lives
 	await _touch(ExtraLife.new())
 	_check(player.lives == lives + 1, "the extra life adds one")
-	player.lives = ConfigService.max_lives
+	player.lives = ConfigService.lives
 	var extra := ExtraLife.new()
 	await _touch(extra)
-	_check(is_instance_valid(extra) and player.lives == ConfigService.max_lives, "lives stop at the maximum")
+	_check(is_instance_valid(extra) and player.lives == ConfigService.lives, "lives stop at the maximum")
 	extra.free()
 	player.lives = 1
 	_check(not player.lose_life() and player.lives == 0, "losing the last life is game over")

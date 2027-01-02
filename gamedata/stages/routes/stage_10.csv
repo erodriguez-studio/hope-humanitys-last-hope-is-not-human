@@ -1,0 +1,6 @@
+id,kind,x,width,height,reward
+under_2,under,77,22,5.2,none
+high_2,high,115.5,31.5,4.4,capsule_50
+low_1,low,149,30,5.2,capsule_75
+over_2,over,209,18,5.0,none
+low_2,low,302,30,5.2,life

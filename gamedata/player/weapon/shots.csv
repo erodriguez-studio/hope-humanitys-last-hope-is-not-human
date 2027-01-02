@@ -1,4 +1,4 @@
-id,level,charge_time,damage,speed,radius,color,max_alive
-normal,0,0.0,1.0,18.0,0.09,f6de35,3
-partial,1,1.2,3.0,20.0,0.22,84e88f,0
-full,2,2.4,5.0,22.0,0.42,8fdffd,0
+id,level,charge_time,damage,speed,radius,color,max_alive,hits,falloff,interval
+normal,0,0.0,1.0,18.0,0.09,f6de35,0,1,0.5,0.25
+partial,1,1.2,3.0,20.0,0.22,84e88f,0,1,0.5,0.0
+full,2,2.4,5.0,22.0,0.42,8fdffd,0,1,0.5,0.0

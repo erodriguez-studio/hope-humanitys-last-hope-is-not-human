@@ -1,9 +1,27 @@
 id,name,role,category
 hope,H.O.P.E,Character,Player
 worker,WORKER,Melee android,Enemies
+ripper,RIPPER,Blade android,Enemies
+blaster,BLASTER,Plasma android,Enemies
+mortar,MORTAR,Heavy artillery,Enemies
+warden,WARDEN,Combat mech,Enemies
+dynamo,DYNAMO,Electric sphere,Enemies
 watcher,WATCHER,Flying shooter,Enemies
+spinner,SPINNER,Bladed drone,Enemies
 turret,TURRET,Stationary shooter,Enemies
-landcrusher,LANDCRUSHER,Boss,Enemies
+landcrusher,LANDCRUSHER,Boss,Bosses
+bulwark,BULWARK,Boss,Bosses
+relay,RELAY,Boss,Bosses
+arclight,ARCLIGHT,Boss,Bosses
+stockpile,STOCKPILE,Boss,Bosses
+switchman,SWITCHMAN,Boss,Bosses
+foreman,FOREMAN,Boss,Bosses
+archivist,ARCHIVIST,Boss,Bosses
+custodian,CUSTODIAN,Boss,Bosses
+portcullis,PORTCULLIS,Boss,Bosses
+despair,DESPAIR,Boss,Bosses
+chorus,CHORUS,Boss,Bosses
+chorus_final,CHORUS FINAL,Boss,Bosses
 capsule_25,MICRO CAPSULE,Heals 25%,Items
 capsule_50,CELL CAPSULE,Heals 50%,Items
 capsule_75,CORE CAPSULE,Heals 75%,Items

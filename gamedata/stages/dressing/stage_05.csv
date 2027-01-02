@@ -1,0 +1,6 @@
+id,from_x,to_x,theme,setting,barrier,wall,base,trim,accent,light,ambient,sun,air,title
+a,-6,59,factory,outdoor,scrap,none,56463e,42383a,e86020,ff9a48,7c625a,0.7,ash,SCRAP YARD
+b,59,139,factory,indoor,machine,metal,5a4a44,38302e,e8a020,ffb060,7a6460,0.25,embers,ASSEMBLY LINE
+c,139,211,factory,outdoor,machine,none,4e4240,46383a,e86020,ff9048,74605c,0.7,ash,CHIMNEY BRIDGES
+d,211,289,factory,indoor,machine,brick,6a3e30,3a2a28,ff7020,ff8030,845444,0.2,embers,FOUNDRY
+e,289,375,factory,outdoor,scrap,none,52403a,443436,ff7020,ff8838,7c5a50,0.7,embers,POURING DECK

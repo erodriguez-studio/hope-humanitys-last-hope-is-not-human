@@ -54,6 +54,6 @@ void fragment() {
 		}
 		color *= depth_shade(p.y);
 	}
-	ALBEDO = color;
+	ALBEDO = finished(color, roughness < 0.3 ? 0.0 : 0.8);
 	ROUGHNESS = roughness;
 }

@@ -11,6 +11,8 @@ var zones: Array[BackgroundDefinition] = []
 var folder: String
 ## Camera X at the end of the last zone.
 var end_x: float
+## Drawn over every backdrop, if the stage has one.
+var effect: ShaderMaterial
 
 var _sprites: Array[Sprite2D] = []
 
@@ -21,6 +23,7 @@ func _ready() -> void:
 		var sprite := Sprite2D.new()
 		sprite.texture = load(folder.path_join(zone.file))
 		sprite.centered = false
+		sprite.material = effect
 		sprite.physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
 		add_child(sprite)
 		_sprites.append(sprite)

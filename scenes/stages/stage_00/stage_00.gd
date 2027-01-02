@@ -1,7 +1,8 @@
 extends Node3D
 ## Stage 00, Dead Signal: the ruined city. Collision is built from the lists below.
 
-const SPAWN := Vector3(0, 0.1, 0)
+## Right on the ground: the opening holds Hope without physics, so any gap would show as a fall.
+const SPAWN := Vector3.ZERO
 ## Solid blocks on the play plane: left edge, top edge, width, height.
 const BLOCKS: Array[Rect2] = [
 	# A: warehouse
@@ -65,6 +66,7 @@ var _intro: StageIntro
 var _boss := BossEncounter.new()
 var _music: StageMusic
 var _backgrounds := StageBackgrounds.new()
+var _exit: StageExit
 
 
 func _ready() -> void:
@@ -107,7 +109,7 @@ func _ready() -> void:
 	# The same at the other end, under the station's wall.
 	_hide_meshes(get_child(get_child_count() - 1))
 	_hide_meshes(_add_block(ARENA_ROOF))
-	var door := Warehouse.build(self, BOUNDARIES[0], SPAWN.x, SPAWN.y - 0.1)
+	var door := Warehouse.build(self, BOUNDARIES[0], SPAWN.x, SPAWN.y)
 	PerimeterWall.build(self, BOUNDARIES[1], 0.0)
 	for prop in ConfigService.stage_00_props:
 		CityProps.build(self, prop)
@@ -141,7 +143,9 @@ func _ready() -> void:
 		_intro.player = _player
 		_intro.door = door
 		_intro.enemies = enemies
-		_intro.title = "STAGE 00\nDEAD SIGNAL"
+		_intro.code = ConfigService.stage_00_pause.code
+		_intro.title = ConfigService.stage_00_pause.name
+		_intro.location = ConfigService.stage_00_pause.location
 		_intro.definition = ConfigService.stage_00_intro
 		add_child(_intro)
 		# Opens framed on Hope, still inside the building.
@@ -168,7 +172,9 @@ func _on_boss_phase_changed(phase: BossEncounter.Phase) -> void:
 		_music = StageMusic.start(self, preload("res://scenes/stages/stage_00/boss_music.ogg"), music["boss_volume_db"], music["fade_in_time"])
 	elif phase == BossEncounter.Phase.DEFEATED:
 		_music.fade_out(music["fade_out_time"])
-		_message.text = "LANDCRUSHER DESTROYED\nCOMMUNICATIONS STATION REACHED\nPress Esc to open the menu"
+		_message.text = "LANDCRUSHER DESTROYED\nCOMMUNICATIONS STATION REACHED"
+		_exit = StageExit.new(ConfigService.stage_00_exit["delay"], ConfigService.stage_00_exit["fade_time"])
+		add_child(_exit)
 	elif phase == BossEncounter.Phase.WAITING:
 		# The fight was called off: the stage track comes back.
 		if is_instance_valid(_music):
@@ -186,6 +192,8 @@ func _return_to_checkpoint() -> void:
 	_player.heal_full()
 	if _boss.started():
 		_boss.reset()
+		if is_instance_valid(_exit):
+			_exit.queue_free()
 		_message.text = ""
 		_camera.position = _camera_goal()
 		_camera.reset_physics_interpolation()
@@ -227,6 +235,8 @@ func _build_debug_menu() -> void:
 		picker.set_current(_checkpoint)
 		picker.cards[_checkpoint].grab_focus())
 	add_child(menu)
+	ChipPicker.add_to(menu, _player)
+	StagePicker.add_to(menu)
 	_build_free_camera(menu)
 
 
@@ -250,10 +260,12 @@ func _camera_goal() -> Vector3:
 	var framing := ConfigService.camera
 	var focus := Vector2(_player.position.x + _player.facing * framing.look_ahead, _player.position.y + framing.height_offset)
 	focus = focus.clamp(CAMERA_MIN, CAMERA_MAX)
-	# The arena is framed still.
+	# The arena is framed still, and whole.
 	if _boss.started():
-		focus = Vector2(ConfigService.stage_00_boss.camera_x, framing.height_offset)
-	return Vector3(focus.x, focus.y, ConfigService.stage_00_boss.camera_distance if _boss.started() else framing.distance)
+		var arena := ConfigService.stage_00_boss
+		return Vector3((arena.door_x + arena.arena_right) / 2.0, framing.height_offset,
+			framing.arena_distance(arena.arena_right - arena.door_x, get_viewport().get_visible_rect().size.aspect()))
+	return Vector3(focus.x, focus.y, framing.distance)
 
 
 func _add_block(block: Rect2) -> StaticBody3D:
@@ -340,6 +352,7 @@ func _build_hud() -> void:
 	var hud := PlayerHud.new()
 	layer.add_child(hud)
 	_player.health_changed.connect(hud.set_health)
+	_player.power_changed.connect(hud.set_power)
 	_message.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
 	_message.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_message.offset_top = 120

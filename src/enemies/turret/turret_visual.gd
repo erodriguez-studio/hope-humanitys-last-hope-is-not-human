@@ -21,6 +21,9 @@ var _heard := State.IDLE
 func _ready() -> void:
 	definition = ConfigService.turret
 	palette = EnemyPalette.new("turret")
+	# The whole gun is drawn `size` times bigger, and its outline is to stay as thin as the others.
+	for material: ShaderMaterial in [palette.armor, palette.accent, palette.frame, palette.metal, palette.trim]:
+		Finish.outline(material, Finish.OUTLINE / ConfigService.turret.size)
 	TurretModel.build(self)
 	for child in get_children():
 		_parts.append(child as Node3D)

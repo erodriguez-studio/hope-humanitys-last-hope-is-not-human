@@ -16,9 +16,12 @@ var _light := OmniLight3D.new()
 var _sparks := Sparks.new()
 
 
+func _init(color: Color = ConfigService.enemy_palette["eye"]) -> void:
+	_color = color
+
+
 func _ready() -> void:
 	physics_interpolation_mode = Node.PHYSICS_INTERPOLATION_MODE_OFF
-	_color = ConfigService.enemy_palette["eye"]
 	_core = _ball(CORE_RADIUS, false)
 	_shell = _ball(CORE_RADIUS * 1.7, true)
 	add_child(_sparks)

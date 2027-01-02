@@ -4,6 +4,7 @@ extends CanvasLayer
 ## click outside closes it. Only answers in debug builds.
 
 signal opened
+signal closed
 
 const PANEL := Color("#0b1120")
 const EDGE := Color("#4f7fae")
@@ -47,7 +48,7 @@ func _init() -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(title)
 	var hint := Label.new()
-	hint.text = "Arrows + Enter or click   ·   L1 / R1 tabs   ·   F1 / Esc to close"
+	hint.text = "Arrows + Enter or click   ·   Left / right past the edge, or L1 / R1: tabs   ·   F1 / Esc to close"
 	hint.add_theme_color_override("font_color", Color("#8a9bb0"))
 	header.add_child(hint)
 	# The dialog keeps the size of its biggest tab, whichever one is shown.
@@ -60,6 +61,21 @@ func add_tab(title: String, content: Control, focus: Control) -> void:
 	content.name = title
 	_tabs.add_child(content)
 	_focus[content] = focus
+
+
+## A heading over a group of tools.
+static func section(text: String) -> Label:
+	var label := Label.new()
+	label.text = text.to_upper()
+	label.add_theme_font_size_override("font_size", 13)
+	label.add_theme_color_override("font_color", ACCENT)
+	return label
+
+
+## Marks the main button of a tab.
+static func highlight(button: Button) -> void:
+	button.add_theme_stylebox_override("normal", _box(Color("#26384e"), ACCENT, 2, 8))
+	button.add_theme_color_override("font_color", ACCENT)
 
 
 func is_open() -> bool:
@@ -78,9 +94,13 @@ func open() -> void:
 func close() -> void:
 	_root.visible = false
 	get_tree().paused = false
+	closed.emit()
 
 
 func _input(event: InputEvent) -> void:
+	if is_open() and _turn_page(event):
+		get_viewport().set_input_as_handled()
+		return
 	if not OS.is_debug_build() or not event.is_pressed() or event.is_echo():
 		return
 	if event.is_action("debug_menu"):
@@ -95,10 +115,35 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif is_open() and event is InputEventJoypadButton and (event as InputEventJoypadButton).button_index in [
 			JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
-		var step := 1 if (event as InputEventJoypadButton).button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
-		_tabs.current_tab = posmod(_tabs.current_tab + step, _tabs.get_tab_count())
+		_step_tab(1 if (event as InputEventJoypadButton).button_index == JOY_BUTTON_RIGHT_SHOULDER else -1)
 		_focus[_tabs.get_current_tab_control()].grab_focus()
 		get_viewport().set_input_as_handled()
+
+
+func _step_tab(step: int) -> void:
+	_tabs.current_tab = posmod(_tabs.current_tab + step, _tabs.get_tab_count())
+
+
+## Left and right, by arrows or D-pad, change tab on the row of tabs and wherever nothing of the tab is left
+## that way. True if the event was for that.
+func _turn_page(event: InputEvent) -> bool:
+	if not event is InputEventKey and not event is InputEventJoypadButton:
+		return false
+	var step := int(event.is_action_pressed("ui_right", true)) - int(event.is_action_pressed("ui_left", true))
+	var at := get_viewport().gui_get_focus_owner()
+	if step == 0 or at == null:
+		return false
+	var on_tabs := at == _tabs.get_tab_bar()
+	if not on_tabs:
+		var next := at.find_valid_focus_neighbor(SIDE_RIGHT if step > 0 else SIDE_LEFT)
+		if next != null and _tabs.get_current_tab_control().is_ancestor_of(next):
+			return false
+	# Held down it stops at the edge.
+	if not event.is_echo():
+		_step_tab(step)
+		if not on_tabs:
+			_focus[_tabs.get_current_tab_control()].grab_focus()
+	return true
 
 
 func _theme() -> Theme:
@@ -113,11 +158,14 @@ func _theme() -> Theme:
 		tab.set_corner_radius_all(0)
 		theme.set_stylebox(state, "TabContainer", tab)
 	theme.set_constant("tab_separation", "TabContainer", 6)
-	theme.set_stylebox("tab_focus", "TabContainer", StyleBoxEmpty.new())
+	var tab_focus := _box(Color.TRANSPARENT, ACCENT, 3, 10)
+	tab_focus.set_corner_radius_all(0)
+	theme.set_stylebox("tab_focus", "TabContainer", tab_focus)
 	theme.set_color("font_selected_color", "TabContainer", ACCENT)
 	theme.set_stylebox("normal", "Button", _box(Color("#131c2f"), Color("#26384e"), 2, 8))
 	theme.set_stylebox("hover", "Button", _box(Color("#1b2942"), EDGE, 2, 8))
 	theme.set_stylebox("pressed", "Button", _box(Color("#26384e"), ACCENT, 2, 8))
+	theme.set_stylebox("hover_pressed", "Button", _box(Color("#26384e"), ACCENT, 2, 8))
 	theme.set_stylebox("focus", "Button", _box(Color.TRANSPARENT, ACCENT, 3, 8))
 	return theme
 

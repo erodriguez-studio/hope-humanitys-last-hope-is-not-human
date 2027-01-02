@@ -9,8 +9,7 @@ func _ready() -> void:
 	if _mesh == null:
 		var finish := CsvTableLoader.load_values("res://gamedata/stages/enemies/turret_support/finish.csv", [
 			ColumnSpec.text("frame"), ColumnSpec.text("armor"), ColumnSpec.text("steel"),
-			ColumnSpec.text("rubber"), ColumnSpec.text("warning"),
-			ColumnSpec.number("wear"), ColumnSpec.number("metallic")
+			ColumnSpec.text("rubber"), ColumnSpec.text("warning")
 		], ConfigService.errors)
 		if finish.is_empty():
 			return

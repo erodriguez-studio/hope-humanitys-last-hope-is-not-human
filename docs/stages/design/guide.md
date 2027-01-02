@@ -63,4 +63,4 @@ A player should be able to answer three questions without thinking:
 - Ids in a decoration CSV must be unique.
 - A new `class_name` script needs `--headless --path . --import`.
 
-See the [stage panoramas and lighting guide](panoramas.md) for stages 01–08.
+Backgrounds: [stage panoramas](panoramas.md). Which enemies to mix: [encounters](../enemies/encounters.md).

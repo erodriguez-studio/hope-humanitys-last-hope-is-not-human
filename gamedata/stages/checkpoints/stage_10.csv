@@ -1,0 +1,8 @@
+id,zone,name,x,y
+point_0,A · Shaft descent,Shaft descent,0,0.1
+point_shaft,A · Shaft descent,First landing,23,-15.9
+point_floor,A · Shaft descent,Second landing,57,-31.9
+point_1,B · Server galleries,Server galleries,100,-31.9
+point_2,C · Conduit bridge,Conduit bridge,180,-31.9
+point_3,D · Cooling system,Cooling system,230,-31.9
+point_4,E · Energy plaza,Energy plaza,333,-33.9

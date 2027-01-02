@@ -8,7 +8,12 @@ class Surface:
 	var vertices: Array[Vector3] = []
 	var normals: Array[Vector3] = []
 	var ink: Array[float] = []
+	var colors: Array[Color] = []
 
+
+## Colour stored on the vertices of the parts added from now on, so parts of many colours can share
+## one material that reads it, and with it one surface. Transparent stores none.
+var tint := Color(0, 0, 0, 0)
 
 var _surfaces := {}
 ## Corners of the part being built, three per triangle, clockwise seen from outside.
@@ -48,6 +53,64 @@ func loft(material: Material, sections: Array, sides: int = 8, at := Transform3D
 ## Cylinder along Y, centred on `at`.
 func cylinder(material: Material, radius: float, height: float, at: Transform3D, sides: int = 12) -> void:
 	loft(material, [Vector4(-height / 2.0, radius, radius, 0), Vector4(height / 2.0, radius, radius, 0)], sides, at)
+
+
+## Cylinder running from one point to another.
+func rod(material: Material, from: Vector3, to: Vector3, radius: float, sides: int = 8) -> void:
+	var along := to - from
+	var basis := Basis(Quaternion(Vector3.UP, along.normalized()))
+	cylinder(material, radius, along.length(), Transform3D(basis, from + along / 2.0), sides)
+
+
+## A cable or pipe bending through `points`.
+func hose(material: Material, points: Array, radius: float, sides: int = 6) -> void:
+	for index in points.size() - 1:
+		rod(material, points[index], points[index + 1], radius, sides)
+		if index > 0:
+			ball(material, radius * 1.05, Transform3D(Basis.IDENTITY, points[index]))
+
+
+## A thick curved plate of a sphere around the origin of `at`: `yaw` is its (from, to) angle from +Z
+## toward +X and `lat` its (from, to) angle above the equator.
+func shell(material: Material, inner: float, outer: float, yaw: Vector2, lat: Vector2, at := Transform3D.IDENTITY,
+		yaw_steps: int = 4, lat_steps: int = 3) -> void:
+	for column in yaw_steps:
+		var a := lerpf(yaw.x, yaw.y, float(column) / yaw_steps)
+		var b := lerpf(yaw.x, yaw.y, float(column + 1) / yaw_steps)
+		for row in lat_steps:
+			var low := lerpf(lat.x, lat.y, float(row) / lat_steps)
+			var high := lerpf(lat.x, lat.y, float(row + 1) / lat_steps)
+			_quad(_on_sphere(outer, a, low), _on_sphere(outer, a, high), _on_sphere(outer, b, high), _on_sphere(outer, b, low))
+			_quad(_on_sphere(inner, a, low), _on_sphere(inner, b, low), _on_sphere(inner, b, high), _on_sphere(inner, a, high))
+		_quad(_on_sphere(outer, a, lat.x), _on_sphere(outer, b, lat.x), _on_sphere(inner, b, lat.x), _on_sphere(inner, a, lat.x))
+		_quad(_on_sphere(outer, b, lat.y), _on_sphere(outer, a, lat.y), _on_sphere(inner, a, lat.y), _on_sphere(inner, b, lat.y))
+	# A full ring has no ends to close.
+	if absf(yaw.y - yaw.x) < TAU - 0.001:
+		for row in lat_steps:
+			var low := lerpf(lat.x, lat.y, float(row) / lat_steps)
+			var high := lerpf(lat.x, lat.y, float(row + 1) / lat_steps)
+			_quad(_on_sphere(outer, yaw.x, high), _on_sphere(outer, yaw.x, low), _on_sphere(inner, yaw.x, low), _on_sphere(inner, yaw.x, high))
+			_quad(_on_sphere(outer, yaw.y, low), _on_sphere(outer, yaw.y, high), _on_sphere(inner, yaw.y, high), _on_sphere(inner, yaw.y, low))
+	_finish(material, at, false)
+
+
+## A dish open toward +Y: a paraboloid `depth` deep with a skin `thick` behind it.
+func bowl(material: Material, radius: float, depth: float, at: Transform3D, sides: int = 20, steps: int = 4, thick: float = 0.04) -> void:
+	for step in steps:
+		var near := radius * step / steps
+		var far := radius * (step + 1) / steps
+		for side in sides:
+			var a := TAU * side / sides
+			var b := TAU * (side + 1) / sides
+			var inner: Array[Vector3] = []
+			for corner: Vector2 in [Vector2(near, a), Vector2(far, a), Vector2(far, b), Vector2(near, b)]:
+				inner.append(Vector3(sin(corner.y) * corner.x, depth * pow(corner.x / radius, 2.0), cos(corner.y) * corner.x))
+			var back := Vector3(0, -thick, 0)
+			_quad(inner[0], inner[3], inner[2], inner[1])
+			_quad(inner[0] + back, inner[1] + back, inner[2] + back, inner[3] + back)
+			if step == steps - 1:
+				_quad(inner[1] + back, inner[1], inner[2], inner[2] + back)
+	_finish(material, at, true)
 
 
 func ball(material: Material, radius: float, at: Transform3D) -> void:
@@ -90,6 +153,10 @@ func box(material: Material, size: Vector3, at: Transform3D, bevel: float = 0.00
 	plate(material, outline([-half.x, half.y, half.x, half.y, half.x, -half.y, -half.x, -half.y]), size.z, at, bevel)
 
 
+func is_empty() -> bool:
+	return _surfaces.is_empty()
+
+
 ## Adds everything built so far as one child of `parent`.
 func build(parent: Node3D) -> MeshInstance3D:
 	var mesh := ArrayMesh.new()
@@ -100,6 +167,8 @@ func build(parent: Node3D) -> MeshInstance3D:
 		arrays[Mesh.ARRAY_VERTEX] = PackedVector3Array(surface.vertices)
 		arrays[Mesh.ARRAY_NORMAL] = PackedVector3Array(surface.normals)
 		arrays[Mesh.ARRAY_CUSTOM0] = PackedFloat32Array(surface.ink)
+		if surface.colors.size() == surface.vertices.size():
+			arrays[Mesh.ARRAY_COLOR] = PackedColorArray(surface.colors)
 		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, Mesh.ARRAY_CUSTOM_RGB_FLOAT << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, material)
 	_surfaces.clear()
@@ -112,6 +181,10 @@ func build(parent: Node3D) -> MeshInstance3D:
 func _on_ring(ring: Vector4, side: int, sides: int) -> Vector3:
 	var angle := TAU * (side + 0.5) / sides
 	return Vector3(sin(angle) * ring.y, ring.x, cos(angle) * ring.z + ring.w)
+
+
+func _on_sphere(radius: float, yaw: float, lat: float) -> Vector3:
+	return Vector3(sin(yaw) * cos(lat), sin(lat), cos(yaw) * cos(lat)) * radius
 
 
 func _lift(point: Vector2, z: float) -> Vector3:
@@ -177,3 +250,5 @@ func _finish(material: Material, at: Transform3D, smooth: bool) -> void:
 			surface.ink.append(soft.x)
 			surface.ink.append(soft.y)
 			surface.ink.append(soft.z)
+			if tint.a > 0.0:
+				surface.colors.append(tint)

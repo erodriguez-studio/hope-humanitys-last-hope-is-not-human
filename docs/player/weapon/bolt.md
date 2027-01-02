@@ -12,4 +12,6 @@ The shot in flight (`src/player/weapon/effects/bolt/`) keeps a round head that t
 
 To review it, `tests/player/weapon/bolt/capture.tscn -- <existing folder>` (run with `--fixed-fps 60`) saves the three levels flying both ways.
 
+A shot that armor turns away (the Warden's, or BULWARK's raised shield) bounces off backwards and up, shrinking until it is gone. From then on it harms nothing and does not count against the shots in flight.
+
 A shot that reaches the edge of the screen flies on until its whole tail has left, then is removed; past the edge it hits nothing. Unseen solids (`Shot.UNSEEN_GROUP`, such as the one closing the start of Stage 00) do not stop it.

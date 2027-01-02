@@ -6,12 +6,15 @@ extends Node3D
 
 signal struck
 
-const FLASH_STEP := 0.05
-
 enum State { IDLE, MOVE, ATTACK, HURT, DEATH }
 
 ## -1 (left) to 1 (right).
 var facing := 1.0
+## `facing` as the model shows it: it swings round through the front instead of flipping. Poses use it;
+## behavior, hazards and effects use `facing`.
+var heading := 1.0
+## -1 to 1, how far the swing has got; NAN until the first frame, which starts already turned.
+var _swing := NAN
 ## Direction of the target on the play plane, +Y up.
 var aim := Vector2.RIGHT
 var state := State.IDLE
@@ -21,15 +24,17 @@ var palette: EnemyPalette
 var definition: EnemyDefinition
 ## Only while in DEATH.
 var effect: DeathEffect
-var _flash := StandardMaterial3D.new()
+var _flash := HitFlash.new()
 var _lit := false
-## Seconds left of a blink that leaves the state alone.
+## Seconds left of the white blink.
 var _flash_left := 0.0
 
 
 func play(next: State) -> void:
 	state = next
 	time = 0.0
+	if next == State.HURT:
+		blink()
 
 
 func advance(delta: float) -> void:
@@ -51,13 +56,26 @@ func advance(delta: float) -> void:
 		effect.free()
 		effect = null
 		_end_death()
+	_turn(delta)
 	_pose(delta)
 	_blink()
 
 
-## Blinks as when hurt, without interrupting what it is doing.
+## Blinks white at once, without interrupting what it is doing.
 func blink() -> void:
-	_flash_left = definition.hurt_time
+	_flash_left = HitFlash.TIME
+	_blink()
+
+
+## Turns to `facing` at once, for one that was out of sight or is posed without a clock.
+func snap_heading() -> void:
+	_swing = facing
+	heading = facing
+
+
+## Seconds a swing from one side to the other takes.
+func turn_time() -> float:
+	return ConfigService.enemy_turn_time
 
 
 ## Seconds into ATTACK at which each hit or shot happens.
@@ -79,17 +97,25 @@ func collapse() -> float:
 	return clampf(time / definition.death_time, 0.0, 1.0) if state == State.DEATH else 0.0
 
 
-## Blinks white while hurt.
+## Keeps the white on while a blink lasts.
 func _blink() -> void:
-	var lit := (state == State.HURT and int(time / FLASH_STEP) % 2 == 0
-		or _flash_left > 0.0 and int(_flash_left / FLASH_STEP) % 2 == 0)
+	var lit := _flash_left > 0.0
 	if lit == _lit:
 		return
 	_lit = lit
-	_flash.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_flash.albedo_color = Color.WHITE
-	for mesh: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
-		mesh.material_overlay = _flash if lit else null
+	if lit:
+		_flash.cover(self)
+	else:
+		_flash.uncover()
+
+
+## Eases `heading` toward `facing`: slow out of one side, quick through the front, slow into the other.
+func _turn(delta: float) -> void:
+	if is_nan(_swing):
+		snap_heading()
+	elif state != State.DEATH:
+		_swing = move_toward(_swing, facing, 2.0 * delta / turn_time())
+		heading = sin(_swing * PI / 2.0)
 
 
 func _pose(_delta: float) -> void:
